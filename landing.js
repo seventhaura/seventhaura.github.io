@@ -51,7 +51,7 @@
   });
 
   /* ---------- pointer: faint grid near cursor + glass sheen ---------- */
-  if (!reduce && stage && grid) {
+  if (!reduce) {
     let pending = false, last = null, timer = 0;
     window.addEventListener('pointermove', (e) => {
       last = e; if (pending) return; pending = true;
