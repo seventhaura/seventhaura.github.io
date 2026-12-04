@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Start a project · SEVENTHAURA</title>
+  <meta name="description" content="A few questions. Then we write back. Film, photography, and digital. Houston.">
+  <meta name="theme-color" content="#5BB8D0">
+  <link rel="canonical" href="https://seventhaura.com/start/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SEVENTHAURA">
+  <meta property="og:title" content="Start a project · SEVENTHAURA">
+  <meta property="og:description" content="A few questions. Then we write back.">
+  <meta property="og:url" content="https://seventhaura.com/start/">
+  <meta property="og:image" content="https://seventhaura.com/assets/hero-sky-1440.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Start a project · SEVENTHAURA">
+  <meta name="twitter:description" content="A few questions. Then we write back.">
+  <meta name="twitter:image" content="https://seventhaura.com/assets/hero-sky-1440.jpg">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/start/start.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#intake">Skip to the questions</a>
+  <div class="progress" id="progress" role="progressbar" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" aria-valuetext="1 of 7">
+    <span class="progress__bar"></span>
+  </div>
+  <div class="sky" aria-hidden="true">
+    <div class="sky__drift">
+      <picture>
+        <source type="image/webp" sizes="150vw" srcset="/assets/hero-sky-828.webp 828w, /assets/hero-sky-1440.webp 1440w, /assets/hero-sky-2048.webp 2048w, /assets/hero-sky-2560.webp 2560w">
+        <img class="sky__img" src="/assets/hero-sky-2048.jpg" alt="" sizes="150vw" srcset="/assets/hero-sky-828.jpg 828w, /assets/hero-sky-1440.jpg 1440w, /assets/hero-sky-2048.jpg 2048w, /assets/hero-sky-2560.jpg 2560w" decoding="async" fetchpriority="high">
+      </picture>
+    </div>
+  </div>
+
+  <div class="frame">
+    <header class="top">
+      <a class="brand" href="/" aria-label="SEVENTHAURA, home"></a>
+      <a class="close mono" id="close" href="/">Close <kbd>esc</kbd></a>
+    </header>
+
+    <form class="intake" id="intake" action="https://formspree.io/f/mwvnzeon" method="POST">
+      <input type="hidden" name="form_name" value="Start a Project">
+      <input type="hidden" name="_subject" id="subject" value="New project inquiry">
+      <input type="hidden" name="_next" value="https://seventhaura.com/start/thanks.html">
+      <p class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+
+      <div class="deck-wrap">
+      <div class="deck">
+        <section class="step is-on" data-step="welcome">
+          <p class="mono counter">01 / 07</p>
+          <h1 class="q q--hero" tabindex="-1">Let's make <em class="hot">something.</em></h1>
+          <p class="hint">A few questions. Then we write back.</p>
+        </section>
+
+        <section class="step" data-step="name">
+          <p class="mono counter">02 / 07</p>
+          <h1 class="q" tabindex="-1">What should we call you?</h1>
+          <label class="field glass bare">
+            <span class="visually-hidden">Name</span>
+            <input name="name" type="text" autocomplete="name" required>
+          </label>
+          <p class="err" role="alert"></p>
+        </section>
+
+        <section class="step" data-step="creating">
+          <p class="mono counter">03 / 07</p>
+          <h1 class="q" tabindex="-1">What are we creating?</h1>
+          <p class="hint">Any that fit.</p>
+          <fieldset class="choices">
+            <legend class="visually-hidden">What are we creating?</legend>
+            <label class="choice glass"><input type="checkbox" name="creating" value="Film &amp; Motion"><span class="dot" aria-hidden="true"></span>Film &amp; Motion</label>
+            <label class="choice glass"><input type="checkbox" name="creating" value="Photography"><span class="dot" aria-hidden="true"></span>Photography</label>
+            <label class="choice glass"><input type="checkbox" name="creating" value="Digital Experiences"><span class="dot" aria-hidden="true"></span>Digital Experiences</label>
+            <label class="choice glass"><input type="checkbox" name="creating" value="Real Estate"><span class="dot" aria-hidden="true"></span>Real Estate</label>
+            <label class="choice glass"><input type="checkbox" name="creating" value="Something else"><span class="dot" aria-hidden="true"></span>Something else</label>
+          </fieldset>
+          <p class="err" role="alert"></p>
+        </section>
+
+        <section class="step" data-step="idea">
+          <p class="mono counter">04 / 07</p>
+          <h1 class="q" tabindex="-1">Tell us the idea.</h1>
+          <label class="field glass bare">
+            <span class="visually-hidden">The idea</span>
+            <textarea name="idea" required placeholder="a sentence or a paragraph, whatever you've got"></textarea>
+          </label>
+          <p class="err" role="alert"></p>
+        </section>
+
+        <section class="step" data-step="timing">
+          <p class="mono counter">05 / 07</p>
+          <h1 class="q" tabindex="-1">When do you need it?</h1>
+          <fieldset class="choices">
+            <legend class="visually-hidden">When do you need it?</legend>
+            <label class="choice glass"><input type="radio" name="timing" value="ASAP" required><span class="dot" aria-hidden="true"></span>ASAP</label>
+            <label class="choice glass"><input type="radio" name="timing" value="1-2 months"><span class="dot" aria-hidden="true"></span>1-2 months</label>
+            <label class="choice glass"><input type="radio" name="timing" value="3+ months"><span class="dot" aria-hidden="true"></span>3+ months</label>
+            <label class="choice glass"><input type="radio" name="timing" value="Flexible"><span class="dot" aria-hidden="true"></span>Flexible</label>
+          </fieldset>
+          <p class="err" role="alert"></p>
+        </section>
+
+        <section class="step" data-step="budget">
+          <p class="mono counter">06 / 07</p>
+          <h1 class="q" tabindex="-1">Budget range.</h1>
+          <fieldset class="choices">
+            <legend class="visually-hidden">Budget range</legend>
+            <label class="choice glass"><input type="radio" name="budget" value="Under $1k" required><span class="dot" aria-hidden="true"></span>Under $1k</label>
+            <label class="choice glass"><input type="radio" name="budget" value="$1-3k"><span class="dot" aria-hidden="true"></span>$1-3k</label>
+            <label class="choice glass"><input type="radio" name="budget" value="$3-7k"><span class="dot" aria-hidden="true"></span>$3-7k</label>
+            <label class="choice glass"><input type="radio" name="budget" value="$7k+"><span class="dot" aria-hidden="true"></span>$7k+</label>
+            <label class="choice glass"><input type="radio" name="budget" value="Not sure yet"><span class="dot" aria-hidden="true"></span>Not sure yet</label>
+          </fieldset>
+          <p class="err" role="alert"></p>
+        </section>
+
+        <section class="step" data-step="reach">
+          <p class="mono counter">07 / 07</p>
+          <h1 class="q" tabindex="-1">How do we reach you?</h1>
+          <div class="stack">
+            <label class="field glass"><span class="mono">Email</span><input name="email" type="email" inputmode="email" autocomplete="email" required></label>
+            <label class="field glass"><span class="mono">Phone, if you want</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+            <fieldset class="choices">
+              <legend class="mono">Preferred</legend>
+              <label class="choice glass"><input type="radio" name="preferred" value="Email" required><span class="dot" aria-hidden="true"></span>Email</label>
+              <label class="choice glass"><input type="radio" name="preferred" value="Text"><span class="dot" aria-hidden="true"></span>Text</label>
+              <label class="choice glass"><input type="radio" name="preferred" value="Call"><span class="dot" aria-hidden="true"></span>Call</label>
+            </fieldset>
+          </div>
+          <p class="err" role="alert"></p>
+        </section>
+
+        <section class="step" data-step="review">
+          <p class="mono counter">Review</p>
+          <h1 class="q" tabindex="-1">Does this look right?</h1>
+          <dl class="summary" id="summary"></dl>
+          <label class="field glass" style="margin-top:22px">
+            <span class="mono">How did you hear about us?</span>
+            <input name="heard" type="text" autocomplete="off" placeholder="Optional">
+          </label>
+          <p class="err" id="send-err" role="alert"></p>
+        </section>
+
+        <section class="step finale" data-step="done">
+          <div class="bloom" aria-hidden="true"></div>
+          <p class="mono counter">Sent</p>
+          <h1 class="q q--hero" tabindex="-1">Received.</h1>
+          <p class="hint">We'll be in touch within 48 hours.</p>
+          <a class="go home" href="/"><span>Home</span><span class="go__dot" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        </section>
+      </div>
+      </div>
+
+      <div class="bar">
+        <a class="mail mono" href="mailto:contact@seventhaura.com">contact@seventhaura.com</a>
+        <div class="bar__nav">
+          <button class="back mono" id="back" type="button" hidden>Back</button>
+          <button class="go" id="go" type="submit"><span id="go-text">Send</span><span class="go__dot" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        </div>
+      </div>
+    </form>
+  </div>
+  <script src="/start/start.js" defer></script>
+</body>
+</html>
