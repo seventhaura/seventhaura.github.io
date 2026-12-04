@@ -1,0 +1,89 @@
+/* Socials sits on the same sky as the homepage. Nothing else. */
+html, body {
+  height: auto;
+  min-height: 100%;
+  overflow: auto;
+  background: var(--sky);
+}
+.socials { position: relative; color: var(--paper); }
+
+.socials .sky { position: absolute; inset: 0; z-index: 0; min-height: 100%; }
+.socials .top { position: fixed; z-index: 6; }
+.socials .sheet { position: fixed; z-index: 9; }
+
+.socials-main {
+  position: relative;
+  z-index: 2;
+  width: min(40rem, calc(100% - var(--pad-x) * 2));
+  margin: 0 auto;
+  padding: calc(var(--pad-y) + 88px) 0 120px;
+}
+
+.socials-label {
+  color: var(--paper-80);
+  margin: 0 0 28px;
+}
+.socials-label .dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 8px;
+  background: var(--accent);
+  vertical-align: 1px;
+}
+.socials-block + .socials-block { margin-top: clamp(72px, 12vw, 120px); }
+
+.post { margin: 0 0 clamp(40px, 6vw, 64px); }
+.post time {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--paper-60);
+  font-variant-numeric: tabular-nums;
+}
+.post a, .post p {
+  font-weight: 300;
+  font-size: clamp(22px, 3.2vw, 34px);
+  letter-spacing: -0.03em;
+  line-height: 1.28;
+  white-space: pre-wrap;
+}
+.post a { color: var(--paper); }
+.post a:hover { background-image: linear-gradient(var(--accent), var(--accent)); background-size: 100% 1px; background-repeat: no-repeat; background-position: 0 100%; }
+
+.video { margin: 0 0 22px; }
+.video a {
+  font-weight: 300;
+  font-size: clamp(18px, 2.2vw, 22px);
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--paper);
+}
+.video a:hover .mark-sq { background: var(--accent); }
+.mark-sq {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 10px;
+  background: transparent;
+  vertical-align: 3px;
+  transition: background-color 300ms var(--ease);
+}
+
+.quiet { color: var(--paper-60); }
+
+.sheet__more {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(242, 242, 235, 0.16);
+}
+.sheet__more a {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper-80);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .socials .sky__drift { animation: none !important; }
+}

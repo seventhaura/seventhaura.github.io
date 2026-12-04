@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Socials · SEVENTHAURA</title>
+  <meta name="description" content="Posts from @seventhaura and titles from the YouTube channel. No players, no counts.">
+  <meta name="theme-color" content="#5BB8D0">
+  <link rel="canonical" href="https://seventhaura.com/socials.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SEVENTHAURA">
+  <meta property="og:title" content="Socials · SEVENTHAURA">
+  <meta property="og:description" content="Posts from @seventhaura and titles from the YouTube channel. No players, no counts.">
+  <meta property="og:url" content="https://seventhaura.com/socials.html">
+  <meta property="og:image" content="https://seventhaura.com/assets/hero-sky-1440.jpg">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Socials · SEVENTHAURA">
+  <meta name="twitter:description" content="Posts from @seventhaura and titles from the YouTube channel. No players, no counts.">
+  <meta name="twitter:image" content="https://seventhaura.com/assets/hero-sky-1440.jpg">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/socials.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="socials">
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <div class="sky" aria-hidden="true">
+    <div class="sky__drift">
+      <picture>
+        <source type="image/webp" sizes="150vw"
+                srcset="/assets/hero-sky-828.webp 828w, /assets/hero-sky-1440.webp 1440w, /assets/hero-sky-2048.webp 2048w, /assets/hero-sky-2560.webp 2560w">
+        <img class="sky__img" src="/assets/hero-sky-2048.jpg" sizes="150vw"
+             srcset="/assets/hero-sky-828.jpg 828w, /assets/hero-sky-1440.jpg 1440w, /assets/hero-sky-2048.jpg 2048w, /assets/hero-sky-2560.jpg 2560w"
+             alt="" decoding="async" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="sky__scrim"></div>
+  </div>
+
+  <header class="top">
+    <div class="micro micro--tl">
+      <p class="mono"><span class="coords">29.76°N 95.37°W</span> <span class="sep sep--coords">/</span> <span>HOUSTON, TX</span> <span class="sep sep--clock">/</span> <time id="clock" class="clock"></time></p>
+      <script>(function(){try{var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour12:false,hour:'2-digit',minute:'2-digit',timeZoneName:'short'}).formatToParts(new Date()),g=function(t){for(var i=0;i<p.length;i++)if(p[i].type===t)return p[i].value;return ''},h=g('hour')==='24'?'00':g('hour');document.getElementById('clock').textContent=h+':'+g('minute')+' '+g('timeZoneName');}catch(e){}})();</script>
+    </div>
+    <nav class="nav" id="main-nav" aria-label="Primary">
+      <ul class="navbar glass">
+        <li><a class="chip" href="/work.html"><span class="chip__dot" aria-hidden="true"></span><span class="chip__text" data-text="Work">Work</span></a></li>
+        <li><a class="chip" href="/capabilities.html"><span class="chip__dot" aria-hidden="true"></span><span class="chip__text" data-text="Capabilities">Capabilities</span></a></li>
+        <li><a class="chip" href="/about.html"><span class="chip__dot" aria-hidden="true"></span><span class="chip__text" data-text="About">About</span></a></li>
+        <li><a class="chip" href="/shop.html"><span class="chip__dot" aria-hidden="true"></span><span class="chip__text" data-text="Shop">Shop</span></a></li>
+        <li><a class="chip" href="/contact.html"><span class="chip__dot" aria-hidden="true"></span><span class="chip__text" data-text="Contact">Contact</span></a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn glass" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet">
+      <span class="menu-btn__label">Menu</span>
+      <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </header>
+
+  <div class="sheet glass" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <nav aria-label="Primary (mobile)">
+      <ul>
+        <li><a href="/work.html"><span class="mono idx">01</span><span data-text="Work">Work</span></a></li>
+        <li><a href="/capabilities.html"><span class="mono idx">02</span><span data-text="Capabilities">Capabilities</span></a></li>
+        <li><a href="/about.html"><span class="mono idx">03</span><span data-text="About">About</span></a></li>
+        <li><a href="/shop.html"><span class="mono idx">04</span><span data-text="Shop">Shop</span></a></li>
+        <li><a href="/contact.html"><span class="mono idx">05</span><span data-text="Contact">Contact</span></a></li>
+      </ul>
+    </nav>
+    <p class="mono sheet__more"><a href="/socials.html">Socials</a></p>
+    <p class="mono sheet__foot">contact@seventhaura.com</p>
+  </div>
+
+  <main class="socials-main" id="content">
+    <section class="socials-block" aria-labelledby="x-label">
+      <h1 class="mono socials-label" id="x-label"><span class="dot" aria-hidden="true"></span>X · @seventhaura</h1>
+      <div id="x-posts"></div>
+    </section>
+    <section class="socials-block" aria-labelledby="yt-label">
+      <h2 class="mono socials-label" id="yt-label"><span class="dot" aria-hidden="true"></span>YouTube</h2>
+      <div id="videos"></div>
+    </section>
+  </main>
+
+  <script src="/socials.js" defer></script>
+</body>
+</html>

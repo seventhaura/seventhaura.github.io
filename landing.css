@@ -287,6 +287,8 @@ html.js .stage { animation: pageIn 450ms var(--ease) both; }
 .sheet .idx { color: var(--paper-60); font-size: 10px; }
 .sheet a:hover .idx, .sheet a:focus-visible .idx { color: var(--accent); }
 .sheet__foot { margin-top: 14px; color: var(--paper-80); }
+.sheet__more { margin: 6px 0 0; padding-top: 8px; border-top: 1px solid rgba(242, 242, 235, 0.16); }
+.sheet__more a { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--paper-80); }
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {

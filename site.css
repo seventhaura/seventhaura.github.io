@@ -235,6 +235,8 @@ body[data-scene="sky"]:not(.is-scrolled) .menu-btn__icon { background: rgba(242,
 .sheet .idx { color: var(--muted); font-size: 10px; letter-spacing: 0.08em; }
 .sheet a[aria-current="page"] .idx { color: var(--ink); }
 .sheet__foot { margin: 8px 0 4px; }
+.sheet__more { margin: 4px 0 0; }
+.sheet__more a { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
 .sheet__foot a { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; padding: 8px 0; text-transform: uppercase; }
 body[data-scene="sky"]:not(.is-scrolled) .sheet {
   color: var(--paper);
