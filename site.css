@@ -719,6 +719,13 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offs
   box-shadow: inset 0 0 0 1px var(--line);
 }
 .cta--ghost:hover { background: rgba(14, 42, 58, 0.04); }
+.cta--buy {
+  background: var(--accent);
+  color: var(--ink);
+}
+.cta--buy .cta__dot { background: var(--ink); color: var(--paper); }
+.cta--buy:hover { background: #e14e18; }
+.buy-note { margin-top: 12px; max-width: 28rem; }
 .scene .cta, .page-404 .cta { color: var(--paper); }
 
 /* footer */
