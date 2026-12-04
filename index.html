@@ -36,11 +36,18 @@
     try {
       var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       var seen = sessionStorage.getItem('sa-home-intro') === '1';
-      document.documentElement.classList.add(reduce ? 'intro-fade' : (seen ? 'intro-done' : 'intro-play'));
-    } catch (e) {
-      document.documentElement.classList.add('intro-play');
+    document.documentElement.classList.add(reduce ? 'intro-fade' : (seen ? 'intro-done' : 'intro-play'));
+  } catch (e) {
+    document.documentElement.classList.add('intro-play');
+  }
+  setTimeout(function () {
+    var root = document.documentElement;
+    if (root.classList.contains('intro-play')) {
+      root.classList.remove('intro-play');
+      root.classList.add('intro-done');
     }
-  </script>
+  }, 2200);
+</script>
 </head>
 <body class="home">
   <a class="skip-link" href="#content">Skip to content</a>
