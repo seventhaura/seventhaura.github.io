@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>TOPPER · SEVENTHAURA</title>
   <meta name="description" content="TOPPER. From $30. The SEVENTHAURA collection, with size and checkout on Printful.">
-  <meta name="theme-color" content="#F2F2EB">
+  <meta name="theme-color" content="#5BB8D0">
   <link rel="canonical" href="https://seventhaura.com/shop/topper.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SEVENTHAURA">
@@ -26,7 +26,15 @@
   <link rel="stylesheet" href="/site.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body data-nav="shop" data-scene="paper">
+<body data-nav="shop" data-scene="sky" class="shop-sky">
+  <div class="shop-skybg" aria-hidden="true">
+    <picture>
+      <source type="image/webp" sizes="100vw" srcset="/assets/hero-sky-828.webp 828w, /assets/hero-sky-1440.webp 1440w, /assets/hero-sky-2048.webp 2048w, /assets/hero-sky-2560.webp 2560w">
+      <img src="/assets/hero-sky-2048.jpg" alt="" width="2048" height="1365">
+    </picture>
+    <div class="scrim"></div>
+  </div>
+  
   <a class="skip-link" href="#content">Skip to content</a>
 
   <header class="site-head">
@@ -53,9 +61,9 @@
 
     <article class="wrap product">
       <div>
-        <div class="product__hero"><img src="/assets/shop/pf-topper.webp" width="1000" height="1000" alt="Brown fisherman beanie with SEVENTHAURA embroidered in white on the cuff."></div>
+        <div class="product__hero"><picture><source srcset="/assets/shop/cut-topper.webp" type="image/webp"><img src="/assets/shop/cut-topper.png" width="1000" height="1000" alt="Brown fisherman beanie with SEVENTHAURA embroidered in white on the cuff."></picture></div>
       </div>
-      <div>
+      <div class="glass shop-panel">
         <p class="mono crumb"><a href="/shop.html">Shop</a> · Beanie</p>
         <h1 class="page-title page-title--s">TOPPER</h1>
         <p class="price">From $30</p>

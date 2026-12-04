@@ -586,9 +586,8 @@ body.menu-open { overflow: hidden; }
 }
 .shop-card img {
   width: 100%; aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: var(--r);
-  background: #e7e4db;
+  object-fit: contain;
+  background: transparent;
   transition: transform 700ms var(--ease);
 }
 .shop-card:hover img { transform: scale(1.015); }
@@ -615,8 +614,109 @@ body.menu-open { overflow: hidden; }
   align-items: start;
   padding-top: clamp(28px, 4vw, 48px);
 }
-.product__hero { border-radius: var(--r); background: #e7e4db; overflow: hidden; }
-.product__hero img { width: 100%; height: auto; }
+.product__hero { background: transparent; }
+.product__hero img { width: 100%; height: auto; background: transparent; }
+
+/* Shop and product pages sit on the homepage sky. */
+body.shop-sky { position: relative; background: var(--sky); color: var(--paper); }
+body.shop-sky .shop-skybg { position: fixed; inset: 0; z-index: 0; height: 100vh; overflow: hidden; }
+body.shop-sky .shop-skybg img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 42%; transform: scale(1.12); }
+body.shop-sky .shop-skybg .scrim {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(14, 42, 58, 0.42) 0%, rgba(14, 42, 58, 0.24) 24%, rgba(14, 42, 58, 0.28) 68%, rgba(14, 42, 58, 0.48) 100%);
+}
+body.shop-sky .site-head,
+body.shop-sky main,
+body.shop-sky .site-foot { position: relative; z-index: 2; }
+body.shop-sky[data-scene="sky"] .site-head,
+body.shop-sky[data-scene="sky"].is-scrolled .site-head {
+  position: sticky;
+  background: rgba(14, 42, 58, 0.22);
+  color: var(--paper);
+  border-bottom-color: transparent;
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+body.shop-sky .loc,
+body.shop-sky[data-scene="sky"].is-scrolled .loc { color: var(--paper-80); text-shadow: 0 1px 8px rgba(14, 42, 58, 0.35); }
+body.shop-sky .chip,
+body.shop-sky[data-scene="sky"].is-scrolled .chip { color: var(--paper); text-shadow: 0 1px 8px rgba(14, 42, 58, 0.32); }
+body.shop-sky .glass,
+body.shop-sky[data-scene="sky"].is-scrolled .glass {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.07) 55%, rgba(255, 255, 255, 0.11) 100%),
+    rgba(14, 42, 58, 0.22);
+  box-shadow: 0 8px 28px rgba(14, 42, 58, 0.12);
+}
+body.shop-sky h1,
+body.shop-sky h2,
+body.shop-sky .lede,
+body.shop-sky .prose,
+body.shop-sky .price,
+body.shop-sky .crumb,
+body.shop-sky .kicker,
+body.shop-sky .notice,
+body.shop-sky .shop-card h2,
+body.shop-sky .shop-card p,
+body.shop-sky .specs li,
+body.shop-sky .foot-line,
+body.shop-sky .foot-grid,
+body.shop-sky .foot-base,
+body.shop-sky .mono { color: var(--paper); }
+body.shop-sky .kicker,
+body.shop-sky .notice,
+body.shop-sky .shop-card p,
+body.shop-sky .crumb,
+body.shop-sky .foot-grid p.mono,
+body.shop-sky .foot-base { color: var(--paper-80); }
+body.shop-sky .shop-card h2,
+body.shop-sky .shop-card p,
+body.shop-sky .page-title,
+body.shop-sky .lede { text-shadow: 0 1px 14px rgba(14, 42, 58, 0.45); }
+body.shop-sky .shop-card img,
+body.shop-sky .product__hero img {
+  filter: drop-shadow(0 18px 22px rgba(14, 42, 58, 0.38)) drop-shadow(0 3px 6px rgba(14, 42, 58, 0.22));
+}
+body.shop-sky .shop-card img { padding: 4px; }
+body.shop-sky .product__hero { padding: 8px 4px 20px; }
+body.shop-sky .shop-panel {
+  padding: 22px 22px 26px;
+  border-radius: 5px;
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.05) 46%, rgba(255, 255, 255, 0.1) 100%),
+    rgba(14, 42, 58, 0.4);
+}
+body.shop-sky .shop-panel .page-title,
+body.shop-sky .shop-panel .price,
+body.shop-sky .shop-panel .prose,
+body.shop-sky .shop-panel .crumb,
+body.shop-sky .shop-panel .notice { text-shadow: none; }
+body.shop-sky .foot-grid,
+body.shop-sky .foot-base { border-top-color: rgba(242, 242, 235, 0.22); }
+body.shop-sky input::placeholder,
+body.shop-sky textarea::placeholder { color: rgba(242, 242, 235, 0.55); }
+body.shop-sky .chip:hover { background-color: rgba(242, 242, 235, 0.1); }
+body.shop-sky .specs li { border-top-color: rgba(242, 242, 235, 0.22); }
+body.shop-sky .specs li:last-child { border-bottom-color: rgba(242, 242, 235, 0.22); }
+body.shop-sky .site-foot {
+  background: transparent;
+  border-top-color: rgba(242, 242, 235, 0.22);
+}
+body.shop-sky input,
+body.shop-sky select,
+body.shop-sky textarea {
+  color: var(--paper);
+  border-color: rgba(242, 242, 235, 0.4);
+  background: rgba(14, 42, 58, 0.22);
+}
+body.shop-sky select {
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--paper) 50%),
+    linear-gradient(135deg, var(--paper) 50%, transparent 50%);
+  background-color: rgba(14, 42, 58, 0.22);
+}
+body.shop-sky .thanks { color: var(--paper); background: rgba(14, 42, 58, 0.28); border-color: rgba(242, 242, 235, 0.2); }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
 .gallery img { border-radius: var(--r); background: #e7e4db; width: 100%; aspect-ratio: 1; object-fit: cover; }
 .price {
