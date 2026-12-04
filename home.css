@@ -66,9 +66,13 @@ body.home main { position: relative; z-index: 2; }
   gap: 28px;
   padding: 96px var(--pad-x) 72px;
 }
-.logo {
+body.home .logo {
   position: relative;
-  width: min(46vw, 560px);
+  left: auto;
+  top: auto;
+  width: min(40vw, 460px);
+  height: auto;
+  transform: none;
   aspect-ratio: 1066 / 894;
   pointer-events: none;
 }
@@ -252,7 +256,7 @@ body.home .site-foot {
 .foot-base a { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 800px) {
-  .logo { width: min(78vw, 420px); }
+  body.home .logo { width: min(72vw, 320px); }
   .practices { grid-template-columns: 1fr; gap: 40px; }
   .foot-top { flex-direction: column; align-items: flex-start; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
