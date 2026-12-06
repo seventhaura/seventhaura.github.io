@@ -36,7 +36,6 @@
     document.documentElement.classList.add('js');
     try {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-reduced');
-      if (sessionStorage.getItem('sa-home-intro') === '1') document.documentElement.classList.add('is-settled', 'is-instant');
     } catch (e) {}
   </script>
 </head>
@@ -67,7 +66,7 @@
 
     <div class="top-fade" aria-hidden="true"></div>
     <header class="top top--bar">
-      <a class="wordmark" href="/" aria-label="SEVENTHAURA, home"></a>
+      <a class="brand" href="/" aria-label="SEVENTHAURA, home"><img src="assets/logo-mark-white.svg" alt=""></a>
       <nav class="nav-links" id="main-nav" aria-label="Primary">
         <a href="/work/">Work</a>
         <a href="/about/">About</a>
@@ -93,7 +92,7 @@
     <div class="stack">
       <div class="hero-mark">
         <canvas class="hero-mark__canvas" id="mark-canvas" aria-hidden="true"></canvas>
-        <div class="hero-mark__still" role="img" aria-label="SEVENTHAURA"></div>
+        <img class="hero-mark__still" src="assets/logo-mark-white.svg" alt="SEVENTHAURA">
       </div>
       <p class="stack-line">Houston creative studio</p>
       <a class="cta glass" href="/start/">
