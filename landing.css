@@ -19,11 +19,14 @@
   --lw: min(38vw, 60svh, 640px);
   --lh: calc(var(--lw) * 1038 / 1194);
   --lx: 50%;
-  --ly: 47%;
+  --ly: 40%;
 
-  /* sky framing: zoom + anchor chosen so open blue sits behind the logo */
-  --bz: 1.5;
-  --bx: 100%;
+  /* Cover the viewport. Do not zoom: --bz stays 1 so the photo is not scaled past the file.
+     Srcset slots: 828, 1440, 2048, 2560. Next, when a larger original arrives: 3200, 3840, 5120.
+     --by keeps the open blue in the upper frame, behind the mark. */
+  --bz: 1;
+  --bx: 50%;
+  --by: 8%;
 
   --pad-x: clamp(20px, 3vw, 44px);
   --pad-y: clamp(18px, 2.6vw, 34px);
@@ -68,20 +71,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ---------- sky ---------- */
 .sky { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: var(--sky); }
 .sky__drift {
-  position: absolute; inset: -2.5%;
+  position: absolute; inset: -1%;
   animation: skyDrift 46s var(--ease-io) infinite alternate;
-  will-change: transform;
 }
 .sky__img {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover;
-  object-position: var(--bx) 0%;
-  transform-origin: var(--bx) 0%;
+  object-position: var(--bx) var(--by);
+  transform-origin: var(--bx) var(--by);
   transform: scale(var(--bz));
 }
 @keyframes skyDrift {
-  0%   { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(-1.2%, 0.8%, 0) scale(1.025); }
+  0%   { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-0.6%, 0.4%, 0); }
 }
 .sky__scrim {
   position: absolute; inset: 0; pointer-events: none;
@@ -240,9 +242,10 @@ html.js .stage { animation: pageIn 450ms var(--ease) both; }
 @media (max-width: 760px) {
   :root {
     --lw: min(84vw, 44svh);
-    --ly: 41%;
-    --bz: 1.45;
-    --bx: 70%;
+    --ly: 38%;
+    --bz: 1;
+    --bx: 78%;
+    --by: 12%;
   }
   .nav { display: none; }
   .micro--tl .coords { display: block; margin-bottom: 6px; }
