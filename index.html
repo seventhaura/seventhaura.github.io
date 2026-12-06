@@ -24,9 +24,10 @@
   {"@context":"https://schema.org","@type":"Organization","name":"SEVENTHAURA","url":"https://seventhaura.com","email":"contact@seventhaura.com","slogan":"Where art lives.","image":"https://seventhaura.com/assets/logo-paper-padded.png","address":{"@type":"PostalAddress","addressLocality":"Houston","addressRegion":"TX","addressCountry":"US"},"sameAs":["https://www.instagram.com/seventhaura","https://www.youtube.com/@seventhaura","https://x.com/seventhaura","https://seventhauracollection.printful.me"]}
   </script>
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <!-- Sky slots: 828, 1440, 2048, 2560. Add 3200, 3840, 5120 when a larger original arrives. -->
   <link rel="preload" as="image" type="image/webp"
-        imagesrcset="assets/hero-sky-828.webp 828w, assets/hero-sky-1440.webp 1440w, assets/hero-sky-2048.webp 2048w, assets/hero-sky-2560.webp 2560w"
-        imagesizes="150vw">
+        imagesrcset="assets/hero-sky-828.webp 828w, /assets/hero-sky-1440.webp 1440w, /assets/hero-sky-2048.webp 2048w, /assets/hero-sky-2560.webp 2560w"
+        imagesizes="(min-width: 1000px) 2560px, (orientation: portrait) 150vh, 100vw">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -41,9 +42,9 @@
     <div class="sky" aria-hidden="true">
       <div class="sky__drift">
         <picture>
-          <source type="image/webp" sizes="150vw"
+          <source type="image/webp" sizes="(min-width: 1000px) 2560px, (orientation: portrait) 150vh, 100vw"
                   srcset="assets/hero-sky-828.webp 828w, assets/hero-sky-1440.webp 1440w, assets/hero-sky-2048.webp 2048w, assets/hero-sky-2560.webp 2560w">
-          <img class="sky__img" src="assets/hero-sky-2048.jpg" sizes="150vw"
+          <img class="sky__img" src="assets/hero-sky-2560.jpg" sizes="(min-width: 1000px) 2560px, (orientation: portrait) 150vh, 100vw"
                srcset="assets/hero-sky-828.jpg 828w, assets/hero-sky-1440.jpg 1440w, assets/hero-sky-2048.jpg 2048w, assets/hero-sky-2560.jpg 2560w"
                alt="" decoding="async" fetchpriority="high">
         </picture>

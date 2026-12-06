@@ -16,7 +16,10 @@
 <body>
   <div class="sky" aria-hidden="true">
     <div class="sky__drift">
-      <img class="sky__img" src="/assets/hero-sky-1440.jpg" alt="">
+      <picture>
+        <source type="image/webp" sizes="(min-width: 1000px) 2560px, (orientation: portrait) 150vh, 100vw" srcset="/assets/hero-sky-828.webp 828w, /assets/hero-sky-1440.webp 1440w, /assets/hero-sky-2048.webp 2048w, /assets/hero-sky-2560.webp 2560w">
+        <img class="sky__img" src="/assets/hero-sky-2560.jpg" alt="" sizes="(min-width: 1000px) 2560px, (orientation: portrait) 150vh, 100vw" srcset="/assets/hero-sky-828.jpg 828w, /assets/hero-sky-1440.jpg 1440w, /assets/hero-sky-2048.jpg 2048w, /assets/hero-sky-2560.jpg 2560w">
+      </picture>
     </div>
   </div>
   <div class="frame">
