@@ -4,24 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SEVENTHAURA</title>
-  <meta name="description" content="Film, photography, and digital. Houston. Where art lives.">
+  <meta name="description" content="An independent creative studio from Houston. i am art.">
   <meta name="theme-color" content="#5BB8D0">
 
   <link rel="canonical" href="https://seventhaura.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SEVENTHAURA">
   <meta property="og:title" content="SEVENTHAURA">
-  <meta property="og:description" content="Film, photography, and digital. Houston. Where art lives.">
+  <meta property="og:description" content="An independent creative studio from Houston. i am art.">
   <meta property="og:url" content="https://seventhaura.com/">
   <meta property="og:image" content="https://seventhaura.com/assets/hero-sky-1440.jpg">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SEVENTHAURA">
-  <meta name="twitter:description" content="Film, photography, and digital. Houston. Where art lives.">
+  <meta name="twitter:description" content="An independent creative studio from Houston. i am art.">
   <meta name="twitter:image" content="https://seventhaura.com/assets/hero-sky-1440.jpg">
   <link rel="apple-touch-icon" href="assets/favicon.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Organization","name":"SEVENTHAURA","url":"https://seventhaura.com","email":"contact@seventhaura.com","slogan":"Where art lives.","image":"https://seventhaura.com/assets/logo-paper-padded.png","address":{"@type":"PostalAddress","addressLocality":"Houston","addressRegion":"TX","addressCountry":"US"},"sameAs":["https://www.instagram.com/seventhaura","https://www.youtube.com/@seventhaura","https://x.com/seventhaura","https://seventhauracollection.printful.me"]}
+  {"@context":"https://schema.org","@type":"Organization","name":"SEVENTHAURA","url":"https://seventhaura.com","email":"contact@seventhaura.com","slogan":"i am art.","description":"An independent creative studio from Houston.","image":"https://seventhaura.com/assets/logo-paper-padded.png","address":{"@type":"PostalAddress","addressLocality":"Houston","addressRegion":"TX","addressCountry":"US"},"founder":{"@type":"Person","name":"Steven","jobTitle":"Founder and creative director"},"sameAs":["https://www.instagram.com/seventhaura","https://www.youtube.com/@seventhaura","https://x.com/seventhaura","https://seventhauracollection.printful.me"]}
   </script>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <!-- Sky slots: 828, 1440, 2048, 2560. Add 3200, 3840, 5120 when a larger original arrives. -->
@@ -56,30 +56,17 @@
     <div class="cursor-grid" aria-hidden="true"></div>
 
     <!-- logo: solid white mark -->
-    <div class="logo" id="logo">
-      <h1 class="visually-hidden">SEVENTHAURA</h1>
+    <a class="logo" id="logo" href="/" aria-label="SEVENTHAURA, home">
       <img class="logo__img" src="assets/logo-paper-padded.png"
            srcset="assets/logo-paper-padded-640.png 640w, assets/logo-paper-padded.png 1194w"
-           sizes="(max-width: 760px) 90vw, 640px" alt="" aria-hidden="true">
-    </div>
+           sizes="(max-width: 760px) 90vw, 640px"            alt="" aria-hidden="true">
+    </a>
 
 
     <!-- header -->
-    <header class="top">
-      <div class="micro micro--tl">
-        <p class="mono"><span class="coords">29.76°N 95.37°W</span> <span class="sep sep--coords">/</span> <span>HOUSTON, TX</span> <span class="sep sep--clock">/</span> <time id="clock" class="clock"></time></p>
-        <script>(function(){try{var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour12:false,hour:'2-digit',minute:'2-digit',timeZoneName:'short'}).formatToParts(new Date()),g=function(t){for(var i=0;i<p.length;i++)if(p[i].type===t)return p[i].value;return ''},h=g('hour')==='24'?'00':g('hour');document.getElementById('clock').textContent=h+':'+g('minute')+' '+g('timeZoneName');}catch(e){}})();</script>
-      </div>
-
-      <!-- desktop: glass nav bar -->
+    <header class="top top--end">
       <nav class="nav" id="main-nav" aria-label="Primary">
-        <ul class="navbar glass">
-          <li><a class="chip" data-node="work" href="/work.html"><span class="chip__dot" aria-hidden="true"></span><span class="chip__text" data-text="Work">Work</span></a></li>
-          <li><a class="chip" data-node="capabilities" href="/capabilities.html"><span class="chip__dot" aria-hidden="true"></span><span class="chip__text" data-text="Capabilities">Capabilities</span></a></li>
-          <li><a class="chip" data-node="about" href="/about.html"><span class="chip__dot" aria-hidden="true"></span><span class="chip__text" data-text="About">About</span></a></li>
-          <li><a class="chip" data-node="shop" href="/shop.html"><span class="chip__dot" aria-hidden="true"></span><span class="chip__text" data-text="Shop">Shop</span></a></li>
-          <li><a class="chip" data-node="contact" href="/contact.html"><span class="chip__dot" aria-hidden="true"></span><span class="chip__text" data-text="Contact">Contact</span></a></li>
-        </ul>
+        <ul class="navbar glass"><li><a class="chip" href="/work/"><span class="chip__dot" aria-hidden="true"></span><span class="chip__text" data-text="Work">Work</span></a></li><li><a class="chip" href="/about/"><span class="chip__dot" aria-hidden="true"></span><span class="chip__text" data-text="About">About</span></a></li><li><a class="chip" href="/shop.html"><span class="chip__dot" aria-hidden="true"></span><span class="chip__text" data-text="Shop">Shop</span></a></li></ul>
       </nav>
 
       <!-- mobile: menu button -->
@@ -94,20 +81,22 @@
     <div class="sheet glass" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
       <nav aria-label="Primary (mobile)">
         <ul>
-          <li><a href="/work.html"><span class="mono idx">01</span><span data-text="Work">Work</span></a></li>
-          <li><a href="/capabilities.html"><span class="mono idx">02</span><span data-text="Capabilities">Capabilities</span></a></li>
-          <li><a href="/about.html"><span class="mono idx">03</span><span data-text="About">About</span></a></li>
-          <li><a href="/shop.html"><span class="mono idx">04</span><span data-text="Shop">Shop</span></a></li>
-          <li><a href="/contact.html"><span class="mono idx">05</span><span data-text="Contact">Contact</span></a></li>
+          <li><a href="/work/"><span class="mono idx">01</span><span data-text="Work">Work</span></a></li>
+          <li><a href="/about/"><span class="mono idx">02</span><span data-text="About">About</span></a></li>
+          <li><a href="/shop.html"><span class="mono idx">03</span><span data-text="Shop">Shop</span></a></li>
         </ul>
       </nav>
+      <p class="sheet__cta"><a class="cta glass" href="/start/"><span class="cta__text" data-text="Start a project">Start a project</span><span class="cta__dot" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p>
       <p class="mono sheet__more"><a href="/socials.html">Socials</a></p>
-      <p class="mono sheet__foot">contact@seventhaura.com</p>
+      <p class="mono sheet__foot"><a href="mailto:contact@seventhaura.com">contact@seventhaura.com</a></p>
     </div>
 
     <!-- bottom: one line + one CTA -->
     <footer class="bottom">
-      <p class="line"><span class="line__sans">Where art</span> <span class="line__serif">lives.</span></p>
+      <div class="home-copy">
+        <h1 class="mantra">i am art.</h1>
+        <p class="studio-line">An independent creative studio from Houston.</p>
+      </div>
       <div class="bottom__right">
         <a class="cta glass" href="/start/">
           <span class="cta__text" data-text="Start a project">Start a project</span>

@@ -13,12 +13,13 @@
   const clockEl = $('#clock');
   const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour12: false, hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
   function tick() {
+    if (!clockEl) return;
     const parts = fmt.formatToParts(new Date());
     const g = (t) => (parts.find(p => p.type === t) || {}).value || '';
     const txt = `${g('hour') === '24' ? '00' : g('hour')}:${g('minute')} ${g('timeZoneName')}`;
     if (clockEl.textContent !== txt) clockEl.textContent = txt;   // only touch the DOM when the minute changes
   }
-  tick(); setInterval(tick, 1000);
+  if (clockEl) { tick(); setInterval(tick, 1000); }
 
   /* ---------- hover decode (text scramble) ---------- */
   const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#+*-';
