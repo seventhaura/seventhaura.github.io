@@ -4,24 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SEVENTHAURA</title>
-  <meta name="description" content="Film, photography, and digital. Houston. Where art lives.">
+  <meta name="description" content="An independent creative studio from Houston. i am art.">
   <meta name="theme-color" content="#5BB8D0">
 
   <link rel="canonical" href="https://seventhaura.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SEVENTHAURA">
   <meta property="og:title" content="SEVENTHAURA">
-  <meta property="og:description" content="Film, photography, and digital. Houston. Where art lives.">
+  <meta property="og:description" content="An independent creative studio from Houston. i am art.">
   <meta property="og:url" content="https://seventhaura.com/">
   <meta property="og:image" content="https://seventhaura.com/assets/hero-sky-1440.jpg">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SEVENTHAURA">
-  <meta name="twitter:description" content="Film, photography, and digital. Houston. Where art lives.">
+  <meta name="twitter:description" content="An independent creative studio from Houston. i am art.">
   <meta name="twitter:image" content="https://seventhaura.com/assets/hero-sky-1440.jpg">
   <link rel="apple-touch-icon" href="assets/favicon.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Organization","name":"SEVENTHAURA","url":"https://seventhaura.com","email":"contact@seventhaura.com","slogan":"Where art lives.","image":"https://seventhaura.com/assets/logo-paper-padded.png","address":{"@type":"PostalAddress","addressLocality":"Houston","addressRegion":"TX","addressCountry":"US"},"sameAs":["https://www.instagram.com/seventhaura","https://www.youtube.com/@seventhaura","https://x.com/seventhaura","https://seventhauracollection.printful.me"]}
+  {"@context":"https://schema.org","@type":"Organization","name":"SEVENTHAURA","url":"https://seventhaura.com","email":"contact@seventhaura.com","slogan":"i am art.","description":"An independent creative studio from Houston.","image":"https://seventhaura.com/assets/logo-paper-padded.png","address":{"@type":"PostalAddress","addressLocality":"Houston","addressRegion":"TX","addressCountry":"US"},"founder":{"@type":"Person","name":"Steven","jobTitle":"Founder and creative director"},"sameAs":["https://www.instagram.com/seventhaura","https://www.youtube.com/@seventhaura","https://x.com/seventhaura","https://seventhauracollection.printful.me"]}
   </script>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <!-- Sky slots: 828, 1440, 2048, 2560. Add 3200, 3840, 5120 when a larger original arrives. -->
@@ -30,9 +30,15 @@
         imagesizes="(min-width: 1000px) 2560px, (orientation: portrait) 150vh, 100vw">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,900;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="landing.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-reduced');
+      if (sessionStorage.getItem('sa-home-intro') === '1') document.documentElement.classList.add('is-settled', 'is-instant');
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main-nav">Skip to navigation</a>
@@ -42,9 +48,13 @@
     <div class="sky" aria-hidden="true">
       <div class="sky__drift">
         <picture>
-          <source type="image/webp" sizes="(min-width: 1000px) 2560px, (orientation: portrait) 150vh, 100vw"
+          <source media="(orientation: portrait)" type="image/webp" sizes="100vw"
+                  srcset="assets/hero-sky-port-828.webp 828w, assets/hero-sky-port-1290.webp 1290w, assets/hero-sky-port-1706.webp 1706w">
+          <source media="(orientation: portrait)" type="image/jpeg" sizes="100vw"
+                  srcset="assets/hero-sky-port-828.jpg 828w, assets/hero-sky-port-1290.jpg 1290w, assets/hero-sky-port-1706.jpg 1706w">
+          <source type="image/webp" sizes="(min-width: 1000px) 2560px, 100vw"
                   srcset="assets/hero-sky-828.webp 828w, assets/hero-sky-1440.webp 1440w, assets/hero-sky-2048.webp 2048w, assets/hero-sky-2560.webp 2560w">
-          <img class="sky__img" src="assets/hero-sky-2560.jpg" sizes="(min-width: 1000px) 2560px, (orientation: portrait) 150vh, 100vw"
+          <img class="sky__img" src="assets/hero-sky-2560.jpg" sizes="(min-width: 1000px) 2560px, 100vw"
                srcset="assets/hero-sky-828.jpg 828w, assets/hero-sky-1440.jpg 1440w, assets/hero-sky-2048.jpg 2048w, assets/hero-sky-2560.jpg 2560w"
                alt="" decoding="async" fetchpriority="high">
         </picture>
@@ -55,71 +65,52 @@
     <!-- faint grid, revealed only around the cursor -->
     <div class="cursor-grid" aria-hidden="true"></div>
 
-    <!-- logo: solid white mark -->
-    <div class="logo" id="logo">
-      <h1 class="visually-hidden">SEVENTHAURA</h1>
-      <img class="logo__img" src="assets/logo-paper-padded.png"
-           srcset="assets/logo-paper-padded-640.png 640w, assets/logo-paper-padded.png 1194w"
-           sizes="(max-width: 760px) 90vw, 640px" alt="" aria-hidden="true">
-    </div>
-
-
-    <!-- header -->
-    <header class="top">
-      <div class="micro micro--tl">
-        <p class="mono"><span class="coords">29.76°N 95.37°W</span> <span class="sep sep--coords">/</span> <span>HOUSTON, TX</span> <span class="sep sep--clock">/</span> <time id="clock" class="clock"></time></p>
-        <script>(function(){try{var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour12:false,hour:'2-digit',minute:'2-digit',timeZoneName:'short'}).formatToParts(new Date()),g=function(t){for(var i=0;i<p.length;i++)if(p[i].type===t)return p[i].value;return ''},h=g('hour')==='24'?'00':g('hour');document.getElementById('clock').textContent=h+':'+g('minute')+' '+g('timeZoneName');}catch(e){}})();</script>
-      </div>
-
-      <!-- desktop: glass nav bar -->
-      <nav class="nav" id="main-nav" aria-label="Primary">
-        <ul class="navbar glass">
-          <li><a class="chip" data-node="work" href="/work.html"><span class="chip__dot" aria-hidden="true"></span><span class="chip__text" data-text="Work">Work</span></a></li>
-          <li><a class="chip" data-node="capabilities" href="/capabilities.html"><span class="chip__dot" aria-hidden="true"></span><span class="chip__text" data-text="Capabilities">Capabilities</span></a></li>
-          <li><a class="chip" data-node="about" href="/about.html"><span class="chip__dot" aria-hidden="true"></span><span class="chip__text" data-text="About">About</span></a></li>
-          <li><a class="chip" data-node="shop" href="/shop.html"><span class="chip__dot" aria-hidden="true"></span><span class="chip__text" data-text="Shop">Shop</span></a></li>
-          <li><a class="chip" data-node="contact" href="/contact.html"><span class="chip__dot" aria-hidden="true"></span><span class="chip__text" data-text="Contact">Contact</span></a></li>
-        </ul>
+    <div class="top-fade" aria-hidden="true"></div>
+    <header class="top top--bar">
+      <a class="wordmark" href="/" aria-label="SEVENTHAURA, home"></a>
+      <nav class="nav-links" id="main-nav" aria-label="Primary">
+        <a href="/work/">Work</a>
+        <a href="/about/">About</a>
+        <a href="/shop.html">Shop</a>
+        <a href="/start/">Start a project</a>
       </nav>
-
-      <!-- mobile: menu button -->
-      <button class="menu-btn glass" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet">
+      <button class="menu-btn menu-btn--plain" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet">
         <span class="menu-btn__label">Menu</span>
-        <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
       </button>
     </header>
 
-
-    <!-- mobile menu sheet -->
-    <div class="sheet glass" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="sheet sheet--plain" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
       <nav aria-label="Primary (mobile)">
         <ul>
-          <li><a href="/work.html"><span class="mono idx">01</span><span data-text="Work">Work</span></a></li>
-          <li><a href="/capabilities.html"><span class="mono idx">02</span><span data-text="Capabilities">Capabilities</span></a></li>
-          <li><a href="/about.html"><span class="mono idx">03</span><span data-text="About">About</span></a></li>
-          <li><a href="/shop.html"><span class="mono idx">04</span><span data-text="Shop">Shop</span></a></li>
-          <li><a href="/contact.html"><span class="mono idx">05</span><span data-text="Contact">Contact</span></a></li>
+          <li><a href="/work/" data-text="Work">Work</a></li>
+          <li><a href="/about/" data-text="About">About</a></li>
+          <li><a href="/shop.html" data-text="Shop">Shop</a></li>
+          <li><a href="/start/" data-text="Start a project">Start a project</a></li>
         </ul>
       </nav>
-      <p class="mono sheet__more"><a href="/socials.html">Socials</a></p>
-      <p class="mono sheet__foot">contact@seventhaura.com</p>
     </div>
 
-    <!-- bottom: one line + one CTA -->
-    <footer class="bottom">
-      <p class="line"><span class="line__sans">Where art</span> <span class="line__serif">lives.</span></p>
-      <div class="bottom__right">
-        <a class="cta glass" href="/start/">
-          <span class="cta__text" data-text="Start a project">Start a project</span>
-          <span class="cta__dot" aria-hidden="true">
-            <svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </a>
+    <div class="stack">
+      <div class="hero-mark">
+        <canvas class="hero-mark__canvas" id="mark-canvas" aria-hidden="true"></canvas>
+        <div class="hero-mark__still" role="img" aria-label="SEVENTHAURA"></div>
       </div>
+      <p class="stack-line">Houston creative studio</p>
+      <a class="cta glass" href="/start/">
+        <span class="cta__text" data-text="Start a project">Start a project</span>
+        <span class="cta__dot" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+
+    <footer class="bottom">
+      <p class="sig"><span class="sig__light">Where art</span> <span class="sig__bold">lives.</span></p>
+      <p class="place mono">29.76°N 95.37°W · <time id="clock"></time></p>
+      <script>(function(){try{var t=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date());var el=document.getElementById('clock');if(el)el.textContent=t+' CT';}catch(e){}})();</script>
     </footer>
 
   </main>
 
   <script src="landing.js" defer></script>
+  <script src="home.js" defer></script>
 </body>
 </html>

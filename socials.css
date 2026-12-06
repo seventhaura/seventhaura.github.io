@@ -6,6 +6,15 @@ html, body {
   background: var(--sky);
 }
 .socials { position: relative; color: var(--paper); }
+.socials .home-mark {
+  display: block;
+  width: 42px;
+  height: 35px;
+  margin-bottom: 12px;
+  background: var(--paper);
+  -webkit-mask: url("/assets/logo-stacked.svg") center / contain no-repeat;
+  mask: url("/assets/logo-stacked.svg") center / contain no-repeat;
+}
 
 .socials .sky { position: absolute; inset: 0; z-index: 0; min-height: 100%; }
 .socials .top { position: fixed; z-index: 6; }
@@ -15,8 +24,12 @@ html, body {
   position: relative;
   z-index: 2;
   width: min(40rem, calc(100% - var(--pad-x) * 2));
-  margin: 0 auto;
-  padding: calc(var(--pad-y) + 88px) 0 120px;
+  margin: calc(var(--pad-y) + 88px) auto 80px;
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: 5px;
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.05) 46%, rgba(255, 255, 255, 0.1) 100%),
+    rgba(14, 42, 58, 0.4);
 }
 
 .socials-label {
