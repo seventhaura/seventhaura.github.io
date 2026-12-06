@@ -117,7 +117,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .logo__img {
   display: block; width: 100%; height: 100%;
-  filter: drop-shadow(0 1px 1px rgba(14, 42, 58, 0.10)) drop-shadow(0 10px 34px rgba(14, 42, 58, 0.16));
 }
 
 /* ---------- glass (Steven's card: low-opacity fill, hairline rim brighter top-left, diagonal sheen) ---------- */
@@ -328,3 +327,96 @@ html.js .stage { animation: pageIn 450ms var(--ease) both; }
 }
 
 html:not(.js) .clock, html:not(.js) .sep--clock { display: none; }
+
+/* ---------- homepage stack ---------- */
+.top-fade {
+  position: absolute; z-index: 5; top: 0; left: 0; right: 0; height: 128px;
+  background: linear-gradient(to bottom, rgba(14, 42, 58, 0.38), rgba(14, 42, 58, 0));
+  pointer-events: none;
+}
+.wordmark {
+  width: 42px; height: 35px; display: block; flex: none;
+  background: var(--paper);
+  -webkit-mask: url("assets/logo-stacked.svg") center / contain no-repeat;
+  mask: url("assets/logo-stacked.svg") center / contain no-repeat;
+}
+.nav-links { display: flex; align-items: center; gap: 22px; }
+.nav-links a {
+  color: var(--paper);
+  font-size: 13px; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  text-shadow: 0 1px 8px rgba(14, 42, 58, 0.4);
+}
+.top--bar { align-items: center; justify-content: space-between; }
+.menu-btn--plain {
+  display: none;
+  background: none; box-shadow: none; color: var(--paper);
+  height: auto; padding: 8px 0; letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px;
+}
+.menu-btn--plain::before, .menu-btn--plain::after { display: none; }
+.stack {
+  position: absolute; z-index: 4; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 18px; text-align: center; padding: 72px 20px 80px;
+}
+.hero-mark { position: relative; width: min(52vw, 420px); aspect-ratio: 1066 / 894; }
+.hero-mark__canvas { pointer-events: none; }
+.hero-mark__still, .hero-mark__canvas {
+  width: 100%; aspect-ratio: 1066 / 894; display: block;
+}
+.hero-mark__still {
+  background: #F2F2EB;
+  -webkit-mask: url("assets/logo-stacked.svg") center / contain no-repeat;
+  mask: url("assets/logo-stacked.svg") center / contain no-repeat;
+  opacity: 0;
+}
+.hero-mark__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+html.is-settled .hero-mark__still { opacity: 1; }
+html.is-settled .hero-mark__canvas { opacity: 0; }
+.stack-line, .stack .cta { opacity: 0; }
+html.is-settled .stack-line { animation: stackIn 700ms var(--ease) 120ms both; }
+html.is-settled .stack .cta { animation: stackIn 700ms var(--ease) 460ms both; }
+html.is-instant .stack-line,
+html.is-instant .stack .cta,
+html.is-instant .hero-mark__still { animation: none; opacity: 1; }
+html.is-reduced .hero-mark__canvas { display: none; }
+html.is-reduced.is-settled .hero-mark__still,
+html.is-reduced.is-settled .stack-line,
+html.is-reduced.is-settled .stack .cta { animation: stackIn 500ms var(--ease) both; }
+.stack-line {
+  font-family: var(--mono);
+  font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--paper);
+  text-shadow: 0 1px 10px rgba(14, 42, 58, 0.4);
+}
+@keyframes stackIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.sig {
+  margin: 0;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1;
+  color: var(--paper);
+  text-shadow: 0 2px 18px rgba(14, 42, 58, 0.35);
+}
+.sig__light { font-weight: 300; font-style: italic; }
+.sig__bold { font-weight: 900; font-style: normal; }
+.place { color: var(--paper); text-shadow: 0 1px 8px rgba(14, 42, 58, 0.45); }
+.sheet--plain {
+  position: fixed; z-index: 8; inset: 0; top: 0; left: 0; right: 0;
+  border-radius: 0; padding: 92px 28px 32px;
+  background: rgba(14, 42, 58, 0.42);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: none; opacity: 0; transform: none;
+}
+.sheet--plain::before, .sheet--plain::after { display: none; }
+.sheet--plain.is-open { opacity: 1; }
+.sheet--plain a { font-size: clamp(34px, 9vw, 52px); }
+@media (orientation: portrait) {
+  .sky__img { object-position: 16% 46%; }
+}
+@media (max-width: 760px) {
+  .nav-links { display: none; }
+  .menu-btn--plain { display: inline-flex; }
+  .bottom { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .sig { font-size: 32px; }
+}

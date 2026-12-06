@@ -683,13 +683,34 @@ body.shop-sky .product__hero img {
 }
 body.shop-sky .shop-card img { padding: 4px; }
 body.shop-sky .product__hero { padding: 8px 4px 20px; }
-body.shop-sky .shop-panel {
-  padding: 22px 22px 26px;
+body.shop-sky .shop-panel,
+body.shop-sky .panel {
+  padding: clamp(22px, 3vw, 48px);
   border-radius: 5px;
   background:
     linear-gradient(165deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.05) 46%, rgba(255, 255, 255, 0.1) 100%),
     rgba(14, 42, 58, 0.4);
 }
+body.shop-sky .panel {
+  width: min(860px, calc(100% - var(--pad-x) * 2));
+  margin: 8px auto 28px;
+}
+body.shop-sky .panel--wide { width: min(1180px, calc(100% - var(--pad-x) * 2)); }
+body.shop-sky .panel .page-title,
+body.shop-sky .panel .lede,
+body.shop-sky .panel .prose,
+body.shop-sky .panel h2,
+body.shop-sky .panel p { text-shadow: none; }
+body.shop-sky .work-card h2,
+body.shop-sky .work-card p { color: var(--paper); }
+body.shop-sky .work-card p,
+body.shop-sky .offer h3,
+body.shop-sky .offer p { color: var(--paper-80); }
+body.shop-sky .offer h3 { color: var(--paper); }
+body.shop-sky .cta--ghost { color: var(--paper); box-shadow: inset 0 0 0 1px rgba(242, 242, 235, 0.45); }
+body.shop-sky .legal,
+body.shop-sky .legal p,
+body.shop-sky .legal li { color: var(--paper); }
 body.shop-sky .shop-panel .page-title,
 body.shop-sky .shop-panel .price,
 body.shop-sky .shop-panel .prose,

@@ -26,8 +26,17 @@
   <link rel="stylesheet" href="/site.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body data-nav="" data-scene="paper">
-  <a class="skip-link" href="#content">Skip to content</a>
+<body data-nav="" data-scene="sky" class="shop-sky">
+  <div class="shop-skybg" aria-hidden="true">
+    <picture>
+      <source media="(orientation: portrait)" type="image/webp" sizes="100vw" srcset="/assets/hero-sky-port-828.webp 828w, /assets/hero-sky-port-1290.webp 1290w, /assets/hero-sky-port-1706.webp 1706w">
+      <source media="(orientation: portrait)" type="image/jpeg" sizes="100vw" srcset="/assets/hero-sky-port-828.jpg 828w, /assets/hero-sky-port-1290.jpg 1290w, /assets/hero-sky-port-1706.jpg 1706w">
+      <source type="image/webp" sizes="(min-width: 1000px) 2560px, (orientation: portrait) 150vh, 100vw" srcset="/assets/hero-sky-828.webp 828w, /assets/hero-sky-1440.webp 1440w, /assets/hero-sky-2048.webp 2048w, /assets/hero-sky-2560.webp 2560w">
+      <img src="/assets/hero-sky-2560.jpg" alt="" width="2560" height="1706" srcset="/assets/hero-sky-828.jpg 828w, /assets/hero-sky-1440.jpg 1440w, /assets/hero-sky-2048.jpg 2048w, /assets/hero-sky-2560.jpg 2560w">
+    </picture>
+    <div class="scrim"></div>
+  </div>
+    <a class="skip-link" href="#content">Skip to content</a>
 
   <header class="site-head">
     <div class="site-head__left">
@@ -49,6 +58,7 @@
   </div>
 
   <main id="content">
+    <div class="panel glass">
 
     <header class="intro wrap">
       <p class="mono kicker">Privacy</p>
@@ -70,6 +80,8 @@
       <!-- PLACEHOLDER: Steven should have this note read. It describes only what this build actually does. -->
     </section>
 
+  
+    </div>
   </main>
 
   <footer class="site-foot">

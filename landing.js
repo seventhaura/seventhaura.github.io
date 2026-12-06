@@ -11,13 +11,11 @@
 
   /* ---------- clock (Houston, Central time); first value is painted inline in index.html ---------- */
   const clockEl = $('#clock');
-  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour12: false, hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
+  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit', hour12: true });
   function tick() {
     if (!clockEl) return;
-    const parts = fmt.formatToParts(new Date());
-    const g = (t) => (parts.find(p => p.type === t) || {}).value || '';
-    const txt = `${g('hour') === '24' ? '00' : g('hour')}:${g('minute')} ${g('timeZoneName')}`;
-    if (clockEl.textContent !== txt) clockEl.textContent = txt;   // only touch the DOM when the minute changes
+    const txt = fmt.format(new Date()) + ' CT';
+    if (clockEl.textContent !== txt) clockEl.textContent = txt;
   }
   if (clockEl) { tick(); setInterval(tick, 1000); }
 
@@ -52,7 +50,7 @@
   });
 
   /* ---------- pointer: faint grid near cursor + glass sheen ---------- */
-  if (!reduce) {
+  if (!reduce && stage && grid) {
     let pending = false, last = null, timer = 0;
     window.addEventListener('pointermove', (e) => {
       last = e; if (pending) return; pending = true;
