@@ -31,17 +31,17 @@
   try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
   var P = {
-    foot: [170, 414],
-    squash: [170, 300],
-    head: [170, 150],
-    armL: [112, 252],
-    armR: [228, 252],
-    legL: [128, 360],
-    legR: [212, 360],
-    tail: [98, 358],
-    earL: [124, 104],
-    earR: [216, 104],
-    shadow: [170, 420]
+    foot: [150, 336],
+    squash: [150, 248],
+    head: [150, 156],
+    armL: [124, 214],
+    armR: [176, 214],
+    legL: [140, 292],
+    legR: [160, 292],
+    tail: [118, 262],
+    earL: [112, 120],
+    earR: [188, 120],
+    shadow: [150, 344]
   };
 
   function rand(a, b) { return a + Math.random() * (b - a); }
@@ -60,15 +60,15 @@
     var w = wave(t, 0.62);
     var up = Math.max(0, w);
     return {
-      rig: lift(-11 * a * up, 1 + 0.025 * a * w, 1 - 0.03 * a * up),
-      head: rot(7 * a * wave(t + 0.08, 1.2), P.head),
-      armL: rot(28 * a * w, P.armL),
-      armR: rot(-28 * a * w, P.armR),
-      legL: rot(-14 * a * up, P.legL),
-      legR: rot(14 * a * Math.max(0, wave(t + 0.31, 0.62)), P.legR),
-      tail: rot(16 * a * wave(t, 0.4), P.tail),
-      earL: rot(-6 * a * w, P.earL),
-      earR: rot(6 * a * w, P.earR),
+      rig: lift(-16 * a * up, 1 + 0.03 * a * w, 1 - 0.045 * a * up),
+      head: rot(6 * a * wave(t + 0.08, 1.1), P.head),
+      armL: rot(34 * a * w, P.armL),
+      armR: rot(-34 * a * w, P.armR),
+      legL: rot(-16 * a * up, P.legL),
+      legR: rot(16 * a * Math.max(0, wave(t + 0.31, 0.62)), P.legR),
+      tail: rot(22 * a * wave(t, 0.38), P.tail),
+      earL: rot(-8 * a * up, P.earL),
+      earR: rot(8 * a * up, P.earR),
       air: up
     };
   }
@@ -101,7 +101,7 @@
     } else if (p < 0.58) {
       var k = (p - 0.22) / 0.36;
       var s = Math.sin(k * Math.PI);
-      y = -34 * s * a;
+      y = -30 * s * a;
       sx = 1 - 0.04 * s * a;
       sy = 1 + 0.06 * s * a;
       arm = -52 * a;
@@ -307,23 +307,26 @@
     return placeRandom(w, h, obstacles);
   }
 
+  function boxOf(el) {
+    var b = el.getBoundingClientRect();
+    return { w: b.width, h: b.height };
+  }
+
   function fit(el) {
-    el.style.fontSize = '';
+    el.classList.remove('is-on', 'is-out');
+    el.style.width = '';
     var m = margin();
     var max = stage.clientWidth - m.l - m.r;
-    var guard = 0;
-    var size;
-    while (el.offsetWidth > max && guard < 30) {
-      size = parseFloat(getComputedStyle(el).fontSize);
-      if (size <= 15) break;
-      el.style.fontSize = (size - 1) + 'px';
-      guard++;
+    var size = boxOf(el);
+    if (size.w > max) {
+      el.style.width = max + 'px';
+      size = boxOf(el);
     }
-    return { w: el.offsetWidth, h: el.offsetHeight };
+    return size;
   }
 
   function tilt(el) {
-    var deg = (Math.random() * 8 - 4).toFixed(2);
+    var deg = (-8 + Math.random() * 5).toFixed(2);
     el.style.setProperty('--tilt', deg + 'deg');
   }
 
@@ -349,7 +352,7 @@
     var size = fit(callGato);
     var pos = placeRandom(size.w, size.h, [catBox()]);
     show(callGato, pos);
-    gatoBox = inflate({ left: pos.x, top: pos.y, right: pos.x + size.w, bottom: pos.y + size.h }, 20);
+    gatoBox = inflate({ left: pos.x, top: pos.y, right: pos.x + size.w, bottom: pos.y + size.h }, 28);
     arm(rand(520, 860), beginWait);
   }
 
@@ -405,8 +408,9 @@
     [callGato, callReply, orb].forEach(function (el) {
       if (el === orb && orb.hidden) return;
       if (el !== orb && !el.classList.contains('is-on')) return;
-      var w = el.offsetWidth;
-      var h = el.offsetHeight;
+      var b = el.getBoundingClientRect();
+      var w = b.width;
+      var h = b.height;
       var x = parseFloat(el.style.left) || 0;
       var y = parseFloat(el.style.top) || 0;
       x = Math.min(Math.max(x, m.l), Math.max(m.l, sw - m.r - w));

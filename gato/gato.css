@@ -6,7 +6,6 @@
   --accent: #FF5A1F;
   --sky: #5BB8D0;
   --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --serif: "Source Serif 4", Georgia, serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
   --bx: 50%;
@@ -97,7 +96,7 @@ body {
   left: 50%;
   top: 48%;
   transform: translate(-50%, -50%);
-  width: min(420px, 64vw, 54dvh);
+  width: min(360px, 62vw, 52dvh);
   pointer-events: none;
 }
 .cat {
@@ -108,42 +107,43 @@ body {
 }
 
 .ink {
-  fill: #F4EAD7;
-  stroke: #1A1814;
-  stroke-width: 4;
+  fill: #F7F4EC;
+  stroke: #181818;
+  stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.eye { fill: #FFF9F1; }
-.pupil, .nose { fill: #1A1814; stroke: none; }
-.ear-in { fill: #E7C4B0; stroke: none; }
-.toe { stroke-width: 2.6; }
+.eye { fill: #FFFcf6; }
+.pupil { fill: #181818; stroke: none; }
+.nose { fill: #181818; stroke: #181818; stroke-width: 1.6; stroke-linejoin: round; }
+.tip { fill: #181818; stroke: #181818; stroke-width: 2; stroke-linejoin: round; }
 .line {
   fill: none;
-  stroke: #1A1814;
-  stroke-width: 3.4;
+  stroke: #181818;
+  stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.whisker { stroke-width: 2.4; }
+.whisker { stroke-width: 1.45; }
+.smile { stroke-width: 2.1; }
 .tail-ink {
   fill: none;
-  stroke: #1A1814;
-  stroke-width: 20;
+  stroke: #181818;
+  stroke-width: 9;
   stroke-linecap: round;
 }
 .tail-fill {
   fill: none;
-  stroke: #F4EAD7;
-  stroke-width: 12;
+  stroke: #F7F4EC;
+  stroke-width: 5;
   stroke-linecap: round;
 }
 .shadow { fill: rgba(14, 42, 58, 0.28); stroke: none; }
 .joy { opacity: 0; }
 .joy-line {
   fill: none;
-  stroke: #1A1814;
-  stroke-width: 3.2;
+  stroke: #181818;
+  stroke-width: 2.3;
   stroke-linecap: round;
 }
 .eyes-happy { opacity: 0; }
@@ -181,28 +181,23 @@ body {
   z-index: 4;
   left: 0;
   top: 0;
-  margin: 0;
-  width: max-content;
-  max-width: calc(100vw - 28px);
-  padding: 8px 12px;
-  font-family: var(--serif);
-  font-weight: 900;
-  font-style: italic;
-  font-size: clamp(32px, 4.6vw, 58px);
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-  -webkit-text-stroke: 7px var(--paper);
-  paint-order: stroke fill;
-  white-space: nowrap;
+  display: block;
+  height: auto;
+  overflow: visible;
   pointer-events: none;
   opacity: 0;
-  --tilt: 0deg;
+  --tilt: -7deg;
 }
-.callout--reply {
-  font-size: clamp(20px, 3.5vw, 46px);
-  -webkit-text-stroke: 6px var(--paper);
+.callout--gato { width: min(214px, 54vw); }
+.callout--reply { width: min(468px, 92vw); }
+.inkletters {
+  fill: none;
+  stroke: #181818;
+  stroke-width: 4.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
+.inkletters circle { fill: #181818; stroke: none; }
 .callout.is-on { animation: popIn 420ms var(--ease) both; }
 .callout.is-out { animation: popOut 260ms var(--ease) both; }
 

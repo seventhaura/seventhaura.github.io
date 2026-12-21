@@ -10,9 +10,6 @@
   <link rel="preload" as="image" type="image/webp"
         imagesrcset="/assets/hero-sky-828.webp 828w, /assets/hero-sky-1440.webp 1440w, /assets/hero-sky-2048.webp 2048w, /assets/hero-sky-2560.webp 2560w"
         imagesizes="(min-width: 1000px) 2560px, 100vw">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Source+Serif+4:ital,wght@0,900;1,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="gato.css">
 </head>
 <body>
@@ -36,72 +33,67 @@
     </div>
 
     <div class="cat-slot">
-      <svg class="cat move-bounce" viewBox="0 0 340 460" role="img" aria-label="A dancing cartoon cat">
+      <svg class="cat move-bounce" viewBox="0 0 300 400" role="img" aria-label="A dancing cartoon cat">
         <defs>
-          <filter id="ground-blur" x="-40%" y="-80%" width="180%" height="260%">
-            <feGaussianBlur stdDeviation="3.2"/>
+          <filter id="ground-blur" x="-50%" y="-80%" width="200%" height="260%">
+            <feGaussianBlur stdDeviation="2.4"/>
           </filter>
         </defs>
-        <ellipse class="shadow" cx="170" cy="420" rx="72" ry="9" filter="url(#ground-blur)"/>
+        <ellipse class="shadow" cx="150" cy="344" rx="40" ry="6.5" filter="url(#ground-blur)"/>
         <g class="rig">
           <g class="pulse">
             <g class="silhouette">
               <g class="tail">
-                <path class="tail-ink" d="M98 358 C54 376, 12 352, 20 314"/>
-                <path class="tail-fill" d="M98 358 C54 376, 12 352, 20 314"/>
+                <path class="tail-ink" d="M118 262 C84 280, 50 266, 46 236 C42 210, 64 196, 82 210 C94 220, 92 242, 76 236"/>
+                <path class="tail-fill" d="M118 262 C84 280, 50 266, 46 236 C42 210, 64 196, 82 210 C94 220, 92 242, 76 236"/>
               </g>
 
               <g class="leg leg-l">
-                <path class="ink" d="M108 346 C94 348, 90 370, 96 392 C102 412, 122 424, 146 418 C164 414, 168 394, 158 376 C148 356, 130 344, 116 346 Z"/>
-                <path class="line toe" d="M112 404 Q128 394 146 406"/>
+                <path class="ink" d="M132 286 C124 288, 122 304, 126 318 C130 330, 140 334, 148 330 C154 326, 152 312, 148 300 C144 290, 138 284, 132 286 Z"/>
               </g>
               <g class="leg leg-r">
-                <path class="ink" d="M232 346 C246 348, 250 370, 244 392 C238 412, 218 424, 194 418 C176 414, 172 394, 182 376 C192 356, 210 344, 224 346 Z"/>
-                <path class="line toe" d="M228 404 Q212 394 194 406"/>
+                <path class="ink" d="M168 286 C176 288, 178 304, 174 318 C170 330, 160 334, 152 330 C146 326, 148 312, 152 300 C156 290, 162 284, 168 286 Z"/>
               </g>
 
               <g class="arm arm-l">
-                <path class="ink" d="M114 240 C96 234, 62 242, 42 258 C28 270, 32 292, 54 292 C72 292, 92 272, 110 254 C118 246, 122 242, 114 240 Z"/>
-                <ellipse class="ink paw" cx="38" cy="272" rx="19" ry="14"/>
+                <path class="ink" d="M122 208 C108 218, 88 234, 76 252 C70 262, 80 268, 88 260 C102 248, 116 226, 128 214 Z"/>
               </g>
               <g class="arm arm-r">
-                <path class="ink" d="M226 240 C244 234, 278 242, 298 258 C312 270, 308 292, 286 292 C268 292, 248 272, 230 254 C222 246, 218 242, 226 240 Z"/>
-                <ellipse class="ink paw" cx="302" cy="272" rx="19" ry="14"/>
+                <path class="ink" d="M178 208 C192 218, 212 234, 224 252 C230 262, 220 268, 212 260 C198 248, 184 226, 172 214 Z"/>
               </g>
 
-              <path class="ink body" d="M170 178 C224 180, 250 214, 242 256 C268 312, 246 368, 170 376 C94 368, 72 312, 98 256 C90 214, 116 180, 170 178 Z"/>
+              <path class="ink body" d="M150 198 C178 200, 190 224, 186 252 C182 280, 168 298, 150 300 C132 298, 118 280, 114 252 C110 224, 122 200, 150 198 Z"/>
 
               <g class="head">
                 <g class="ear ear-l">
-                  <path class="ink" d="M138 112 C122 112, 100 96, 98 74 C96 52, 116 44, 134 58 C150 70, 154 94, 142 112 Z"/>
-                  <path class="ear-in" d="M134 100 C122 100, 110 88, 108 74 C106 62, 120 56, 132 66 C142 74, 144 90, 136 100 Z"/>
+                  <path class="ink" d="M98 140 C82 112, 74 82, 96 58 C108 46, 128 64, 132 90 L 140 138 Z"/>
+                  <path class="tip" d="M96 58 C108 46, 122 56, 114 70 C104 62, 96 64, 96 58 Z"/>
                 </g>
                 <g class="ear ear-r">
-                  <path class="ink" d="M202 112 C218 112, 240 96, 242 74 C244 52, 224 44, 206 58 C190 70, 186 94, 198 112 Z"/>
-                  <path class="ear-in" d="M206 100 C218 100, 230 88, 232 74 C234 62, 220 56, 208 66 C198 74, 196 90, 204 100 Z"/>
+                  <path class="ink" d="M202 140 C218 112, 226 82, 204 58 C192 46, 172 64, 168 90 L 160 138 Z"/>
+                  <path class="tip" d="M204 58 C192 46, 178 56, 186 70 C196 62, 204 64, 204 58 Z"/>
                 </g>
-                <circle class="ink skull" cx="170" cy="146" r="72"/>
+                <path class="ink skull" d="M150 96 C198 90, 226 124, 218 162 C212 196, 186 214, 150 210 C114 214, 88 196, 82 162 C74 124, 102 90, 150 96 Z"/>
                 <g class="face">
                   <g class="eyes-open">
-                    <ellipse class="ink eye" cx="144" cy="140" rx="12" ry="15.5"/>
-                    <ellipse class="pupil" cx="146" cy="144" rx="4.6" ry="5.8"/>
-                    <ellipse class="ink eye" cx="196" cy="140" rx="12" ry="15.5"/>
-                    <ellipse class="pupil" cx="194" cy="144" rx="4.6" ry="5.8"/>
+                    <ellipse class="ink eye" cx="126" cy="152" rx="13" ry="16"/>
+                    <ellipse class="pupil" cx="128" cy="156" rx="5" ry="6.4"/>
+                    <ellipse class="ink eye" cx="174" cy="152" rx="13" ry="16"/>
+                    <ellipse class="pupil" cx="172" cy="156" rx="5" ry="6.4"/>
                   </g>
                   <g class="eyes-happy">
-                    <path class="line" d="M132 144 Q144 124 156 144"/>
-                    <path class="line" d="M184 144 Q196 124 208 144"/>
+                    <path class="line" d="M114 156 Q126 136 138 156"/>
+                    <path class="line" d="M162 156 Q174 136 186 156"/>
                   </g>
-                  <ellipse class="nose" cx="170" cy="168" rx="9.5" ry="7"/>
-                  <path class="line" d="M170 175 L170 184"/>
-                  <path class="line smile" d="M150 188 Q168 206 192 184"/>
+                  <path class="nose" d="M150 172 L145 180 Q150 183 155 180 Z"/>
+                  <path class="line smile" d="M138 186 Q144 194 150 186 Q156 194 162 186"/>
                   <g class="whiskers">
-                    <path class="line whisker" d="M126 162 Q94 156 62 162"/>
-                    <path class="line whisker" d="M124 170 Q90 174 58 184"/>
-                    <path class="line whisker" d="M128 178 Q96 190 66 204"/>
-                    <path class="line whisker" d="M214 162 Q246 156 278 162"/>
-                    <path class="line whisker" d="M216 170 Q250 174 282 184"/>
-                    <path class="line whisker" d="M212 178 Q244 190 274 204"/>
+                    <path class="line whisker" d="M108 168 Q82 162 58 166"/>
+                    <path class="line whisker" d="M106 176 Q78 178 54 186"/>
+                    <path class="line whisker" d="M110 184 Q84 194 62 204"/>
+                    <path class="line whisker" d="M192 168 Q218 162 242 166"/>
+                    <path class="line whisker" d="M194 176 Q222 178 246 186"/>
+                    <path class="line whisker" d="M190 184 Q216 194 238 204"/>
                   </g>
                 </g>
               </g>
@@ -109,26 +101,66 @@
           </g>
 
           <g class="joy joy-side">
-            <path class="joy-line" d="M34 118 H52"/>
-            <path class="joy-line" d="M28 132 H44"/>
-            <path class="joy-line" d="M36 146 H56"/>
-            <path class="joy-line" d="M286 112 H306"/>
-            <path class="joy-line" d="M294 126 H312"/>
-            <path class="joy-line" d="M280 140 H300"/>
+            <path class="joy-line" d="M46 118 Q58 108 66 122"/>
+            <path class="joy-line" d="M36 134 Q50 126 58 140"/>
+            <path class="joy-line" d="M234 116 Q248 106 258 122"/>
+            <path class="joy-line" d="M244 132 Q256 124 264 140"/>
           </g>
           <g class="joy joy-up">
-            <path class="joy-line" d="M148 42 L156 24"/>
-            <path class="joy-line" d="M170 36 L170 16"/>
-            <path class="joy-line" d="M192 42 L184 24"/>
-            <path class="joy-line" d="M118 64 L104 50"/>
-            <path class="joy-line" d="M222 64 L236 50"/>
+            <path class="joy-line" d="M118 52 Q128 36 140 50"/>
+            <path class="joy-line" d="M148 40 Q150 22 156 38"/>
+            <path class="joy-line" d="M164 50 Q176 34 184 52"/>
+            <path class="joy-line" d="M96 78 Q108 66 116 82"/>
+            <path class="joy-line" d="M186 78 Q198 64 208 80"/>
           </g>
         </g>
       </svg>
     </div>
 
-    <p class="callout callout--gato" lang="es">¡GATO!</p>
-    <p class="callout callout--reply" lang="es">¡SIN ALÁMBRICO!</p>
+    <svg class="callout callout--gato" viewBox="0 0 250 86" role="img" aria-label="¡GATO!" lang="es">
+      <g class="inkletters">
+        <g transform="translate(6,6) rotate(-4 8 36)">
+          <circle cx="8" cy="12" r="3.2"/>
+          <path d="M8 24 L7 66"/>
+        </g>
+        <g transform="translate(28,4) rotate(2 18 36)">
+          <path d="M32 16 C12 8, 2 28, 8 46 C14 64, 32 68, 36 52 L18 50"/>
+        </g>
+        <g transform="translate(72,2) rotate(-3 18 36)">
+          <path d="M4 66 L18 8 L34 66"/>
+          <path d="M10 42 H28"/>
+        </g>
+        <g transform="translate(114,4) rotate(3 18 36)">
+          <path d="M2 16 H36"/>
+          <path d="M20 16 L17 66"/>
+        </g>
+        <g transform="translate(158,2) rotate(-2 18 36)">
+          <path d="M18 8 C36 12, 38 58, 18 66 C0 58, 0 14, 18 8"/>
+        </g>
+        <g transform="translate(206,6) rotate(2 8 36)">
+          <path d="M8 8 L9 46"/>
+          <circle cx="9" cy="60" r="3.2"/>
+        </g>
+      </g>
+    </svg>
+    <svg class="callout callout--reply" viewBox="0 0 548 86" role="img" aria-label="¡SIN ALÁMBRICO!" lang="es">
+      <g class="inkletters">
+        <g transform="translate(4,6)"><circle cx="8" cy="12" r="3"/><path d="M8 24 L7 66"/></g>
+        <g transform="translate(26,4) rotate(2 16 36)"><path d="M30 14 C10 6, 2 24, 16 34 C30 44, 32 56, 16 64 C6 70, 2 58, 8 52"/></g>
+        <g transform="translate(66,4)"><path d="M2 14 H22"/><path d="M12 14 L11 66"/><path d="M2 66 H22"/></g>
+        <g transform="translate(94,4) rotate(-2 16 36)"><path d="M4 66 L6 10 L30 66 L32 10"/></g>
+        <g transform="translate(148,2) rotate(-3 18 36)"><path d="M4 66 L18 8 L34 66"/><path d="M10 42 H28"/></g>
+        <g transform="translate(188,4) rotate(2 16 36)"><path d="M6 10 L8 66 L34 68"/></g>
+        <g transform="translate(228,2) rotate(1 18 36)"><path d="M12 0 L28 -2"/><path d="M4 66 L18 8 L34 66"/><path d="M10 42 H28"/></g>
+        <g transform="translate(270,4) rotate(-2 20 36)"><path d="M4 66 L6 10 L20 38 L34 10 L36 66"/></g>
+        <g transform="translate(314,4) rotate(2 16 36)"><path d="M6 66 L6 8 C28 8, 30 30, 8 34 C32 36, 30 66, 6 64"/></g>
+        <g transform="translate(352,4) rotate(-1 16 36)"><path d="M6 66 L6 8 C28 10, 28 32, 8 34 L30 66"/></g>
+        <g transform="translate(392,4)"><path d="M2 14 H22"/><path d="M12 14 L11 66"/><path d="M2 66 H22"/></g>
+        <g transform="translate(420,4) rotate(2 16 36)"><path d="M30 16 C10 8, 2 34, 8 54 C14 68, 30 64, 32 52"/></g>
+        <g transform="translate(458,2) rotate(-2 18 36)"><path d="M18 8 C36 12, 38 58, 18 66 C0 58, 0 14, 18 8"/></g>
+        <g transform="translate(506,6)"><path d="M8 8 L9 46"/><circle cx="9" cy="60" r="3"/></g>
+      </g>
+    </svg>
     <button class="orb" type="button" hidden aria-label="Keep the cat dancing"></button>
   </main>
   <script src="gato.js"></script>
