@@ -1,87 +1,45 @@
-/* Call and response. Each dance is a run of drawn cels. */
+/* Call and response. Each dance is a posed illustration. */
 (function () {
   var stage = document.getElementById('stage');
-  var cat = stage.querySelector('.cat');
-  var shadow = cat.querySelector('.shadow');
+  var cat = document.getElementById('cat');
+  var sprite = cat.querySelector('.sprite');
+  var frameA = cat.querySelector('.frame-a');
+  var frameB = cat.querySelector('.frame-b');
   var callGato = stage.querySelector('.callout--gato');
   var callReply = stage.querySelector('.callout--reply');
   var orb = stage.querySelector('.orb');
-  var hit = cat.querySelector('.hit');
 
-  var MOVES = ['happy', 'disco', 'twirl', 'jig'];
-  var HOLDS = { happy: 150, disco: 230, twirl: 190, jig: 165, idle: 420 };
+  var MOVES = ['prance', 'disco', 'hop', 'jig'];
+  /* Featured pose, then the on-beat swap pose. */
+  var POSE = {
+    prance: ['assets/pose-1.webp', 'assets/pose-1.webp'],
+    disco: ['assets/pose-2.webp', 'assets/pose-2.webp'],
+    hop: ['assets/pose-3.webp', 'assets/pose-1.webp'],
+    jig: ['assets/pose-4.webp', 'assets/pose-1.webp'],
+    idle: ['assets/pose-1.webp', 'assets/pose-1.webp']
+  };
   var moveI = 0;
-  var move = 'happy';
-  var idle = false;
+  var move = 'prance';
   var gen = 0;
   var buttonCenter = { x: 0, y: 0 };
   var gatoBox = null;
-  var frameEpoch = performance.now();
-  var shownKey = '';
-  var reduce = false;
-  try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
-  var cels = {};
-  cat.querySelectorAll('.cel').forEach(function (el) {
-    var name = el.getAttribute('data-move');
-    if (!cels[name]) cels[name] = [];
-    cels[name].push(el);
+  ['assets/pose-1.webp', 'assets/pose-2.webp', 'assets/pose-3.webp', 'assets/pose-4.webp'].forEach(function (src) {
+    var img = new Image();
+    img.src = src;
   });
 
   function rand(a, b) { return a + Math.random() * (b - a); }
 
-  function showFrame() {
-    var list = cels[move];
-    if (!list || !list.length) return;
-    var hold = reduce ? 1e9 : HOLDS[move] || 180;
-    var i = Math.floor((performance.now() - frameEpoch) / hold) % list.length;
-    var key = move + ':' + i;
-    if (key === shownKey) return;
-    shownKey = key;
-    var name;
-    for (name in cels) {
-      cels[name].forEach(function (el) { el.classList.remove('is-on'); });
-    }
-    list[i].classList.add('is-on');
-    cat.classList.toggle('is-air', list[i].classList.contains('air'));
-  }
-
-  function glance() {
-    if (move !== 'idle' || !buttonCenter.x) {
-      cat.classList.remove('look-right');
-      return;
-    }
-    var catBoxNow = cat.getBoundingClientRect();
-    var mid = catBoxNow.left + catBoxNow.width / 2;
-    var btn = stage.getBoundingClientRect().left + buttonCenter.x;
-    cat.classList.toggle('look-right', btn > mid);
-  }
-
   function setMove(name) {
     move = name;
-    frameEpoch = performance.now();
-    shownKey = '';
-    idle = name === 'idle';
-    cat.classList.toggle('is-idle', idle);
-    if (!idle) cat.classList.remove('look-right');
-    showFrame();
-    if (idle) glance();
+    cat.classList.remove('dance-prance', 'dance-disco', 'dance-hop', 'dance-jig', 'dance-idle', 'is-dancing');
+    cat.classList.add('dance-' + name);
+    if (name !== 'idle') cat.classList.add('is-dancing');
+    var pair = POSE[name];
+    if (frameA.getAttribute('src') !== pair[0]) frameA.src = pair[0];
+    if (frameB.getAttribute('src') !== pair[1]) frameB.src = pair[1];
   }
-
-  var raf = 0;
-  function frame() {
-    showFrame();
-    if (idle) glance();
-    raf = requestAnimationFrame(frame);
-  }
-  showFrame();
-  if (!reduce) raf = requestAnimationFrame(frame);
-
-  document.addEventListener('visibilitychange', function () {
-    if (reduce) return;
-    if (document.hidden) cancelAnimationFrame(raf);
-    else raf = requestAnimationFrame(frame);
-  });
 
   function arm(ms, fn) {
     var g = gen;
@@ -111,7 +69,7 @@
 
   function catBox() {
     var s = stage.getBoundingClientRect();
-    var b = hit.getBoundingClientRect();
+    var b = sprite.getBoundingClientRect();
     var padX = 12;
     var padY = 16;
     return {
@@ -230,7 +188,7 @@
 
   function beginCall() {
     stage.dataset.state = 'call';
-    if (move === 'idle') setMove(MOVES[moveI]);
+    if (cat.classList.contains('dance-idle')) setMove(MOVES[moveI]);
     tilt(callGato);
     var size = fit(callGato);
     var pos = placeRandom(size.w, size.h, [catBox()]);
@@ -300,7 +258,7 @@
     });
   });
 
-  setMove('happy');
+  setMove('prance');
   stage.dataset.state = 'intro';
   arm(rand(2300, 2800), beginCall);
 })();
