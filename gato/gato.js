@@ -1,204 +1,87 @@
-/* Call and response. The cat dances until the circle is answered. */
+/* Call and response. Each dance is a run of drawn cels. */
 (function () {
   var stage = document.getElementById('stage');
   var cat = stage.querySelector('.cat');
-  var rig = cat.querySelector('.rig');
-  var pulse = cat.querySelector('.pulse');
-  var silhouette = cat.querySelector('.silhouette');
-  var head = cat.querySelector('.head');
-  var armL = cat.querySelector('.arm-l');
-  var armR = cat.querySelector('.arm-r');
-  var legL = cat.querySelector('.leg-l');
-  var legR = cat.querySelector('.leg-r');
-  var tail = cat.querySelector('.tail');
-  var earL = cat.querySelector('.ear-l');
-  var earR = cat.querySelector('.ear-r');
   var shadow = cat.querySelector('.shadow');
   var callGato = stage.querySelector('.callout--gato');
   var callReply = stage.querySelector('.callout--reply');
   var orb = stage.querySelector('.orb');
+  var hit = cat.querySelector('.hit');
 
-  var MOVES = ['bounce', 'shimmy', 'hop', 'lean'];
+  var MOVES = ['happy', 'disco', 'twirl', 'jig'];
+  var HOLDS = { happy: 150, disco: 230, twirl: 190, jig: 165, idle: 420 };
   var moveI = 0;
-  var move = 'bounce';
+  var move = 'happy';
   var idle = false;
-  var amp = 1;
-  var hitAt = -1e9;
   var gen = 0;
   var buttonCenter = { x: 0, y: 0 };
   var gatoBox = null;
+  var frameEpoch = performance.now();
+  var shownKey = '';
   var reduce = false;
   try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
-  var P = {
-    foot: [150, 336],
-    squash: [150, 248],
-    head: [150, 156],
-    armL: [124, 214],
-    armR: [176, 214],
-    legL: [140, 292],
-    legR: [160, 292],
-    tail: [118, 262],
-    earL: [112, 120],
-    earR: [188, 120],
-    shadow: [150, 344]
-  };
+  var cels = {};
+  cat.querySelectorAll('.cel').forEach(function (el) {
+    var name = el.getAttribute('data-move');
+    if (!cels[name]) cels[name] = [];
+    cels[name].push(el);
+  });
 
   function rand(a, b) { return a + Math.random() * (b - a); }
-  function wave(t, period) { return Math.sin((Math.PI * 2 * t) / period); }
-  function n(v) { return Math.round(v * 100) / 100; }
 
-  function rot(deg, p) {
-    return 'rotate(' + n(deg) + ' ' + p[0] + ' ' + p[1] + ')';
-  }
-  function lift(y, sx, sy) {
-    var f = P.foot;
-    return 'translate(0 ' + n(y) + ') translate(' + f[0] + ' ' + f[1] + ') scale(' + n(sx) + ' ' + n(sy) + ') translate(' + (-f[0]) + ' ' + (-f[1]) + ')';
-  }
-
-  function poseBounce(t, a) {
-    var w = wave(t, 0.62);
-    var up = Math.max(0, w);
-    return {
-      rig: lift(-16 * a * up, 1 + 0.03 * a * w, 1 - 0.045 * a * up),
-      head: rot(6 * a * wave(t + 0.08, 1.1), P.head),
-      armL: rot(34 * a * w, P.armL),
-      armR: rot(-34 * a * w, P.armR),
-      legL: rot(-16 * a * up, P.legL),
-      legR: rot(16 * a * Math.max(0, wave(t + 0.31, 0.62)), P.legR),
-      tail: rot(22 * a * wave(t, 0.38), P.tail),
-      earL: rot(-8 * a * up, P.earL),
-      earR: rot(8 * a * up, P.earR),
-      air: up
-    };
-  }
-
-  function poseShimmy(t, a) {
-    var w = wave(t, 0.48);
-    return {
-      rig: 'translate(' + n(12 * a * w) + ' 0) ' + rot(4 * a * w, P.foot),
-      head: rot(-8 * a * w, P.head),
-      armL: rot(82 * a + 8 * w, P.armL),
-      armR: rot(-82 * a - 8 * w, P.armR),
-      legL: rot(-8 * a * Math.max(0, w), P.legL),
-      legR: rot(8 * a * Math.max(0, -w), P.legR),
-      tail: rot(-18 * a * w, P.tail),
-      earL: rot(5 * a * w, P.earL),
-      earR: rot(-5 * a * w, P.earR),
-      air: 0.15
-    };
-  }
-
-  function poseHop(t, a) {
-    var p = (t % 0.82) / 0.82;
-    var y = 0, sx = 1, sy = 1, arm = 8, air = 0;
-    if (p < 0.22) {
-      var e = Math.sin((p / 0.22) * Math.PI * 0.5);
-      y = 7 * e * a;
-      sx = 1 + 0.07 * e * a;
-      sy = 1 - 0.09 * e * a;
-      arm = 16 * a;
-    } else if (p < 0.58) {
-      var k = (p - 0.22) / 0.36;
-      var s = Math.sin(k * Math.PI);
-      y = -30 * s * a;
-      sx = 1 - 0.04 * s * a;
-      sy = 1 + 0.06 * s * a;
-      arm = -52 * a;
-      air = s;
-    } else if (p < 0.78) {
-      var k2 = (p - 0.58) / 0.2;
-      var s2 = Math.sin(k2 * Math.PI);
-      y = 5 * s2 * a;
-      sx = 1 + 0.09 * s2 * a;
-      sy = 1 - 0.1 * s2 * a;
-      arm = 12 * a;
+  function showFrame() {
+    var list = cels[move];
+    if (!list || !list.length) return;
+    var hold = reduce ? 1e9 : HOLDS[move] || 180;
+    var i = Math.floor((performance.now() - frameEpoch) / hold) % list.length;
+    var key = move + ':' + i;
+    if (key === shownKey) return;
+    shownKey = key;
+    var name;
+    for (name in cels) {
+      cels[name].forEach(function (el) { el.classList.remove('is-on'); });
     }
-    return {
-      rig: lift(y, sx, sy),
-      head: rot(-4 * a * air, P.head),
-      armL: rot(-arm, P.armL),
-      armR: rot(arm, P.armR),
-      legL: rot(-10 * a * air, P.legL),
-      legR: rot(10 * a * air, P.legR),
-      tail: rot(20 * a * air, P.tail),
-      earL: rot(-8 * a * air, P.earL),
-      earR: rot(8 * a * air, P.earR),
-      air: air
-    };
+    list[i].classList.add('is-on');
+    cat.classList.toggle('is-air', list[i].classList.contains('air'));
   }
 
-  function poseLean(t, a) {
-    var w = wave(t, 0.92);
-    return {
-      rig: rot(9 * a * w, P.foot),
-      head: rot(-6 * a * w, P.head),
-      armL: rot(14 * a * w, P.armL),
-      armR: rot(14 * a * w, P.armR),
-      legL: rot(-6 * a * Math.max(0, w), P.legL),
-      legR: rot(6 * a * Math.max(0, -w), P.legR),
-      tail: rot(-26 * a * w, P.tail),
-      earL: rot(4 * a * w, P.earL),
-      earR: rot(-4 * a * w, P.earR),
-      air: 0
-    };
-  }
-
-  var POSES = { bounce: poseBounce, shimmy: poseShimmy, hop: poseHop, lean: poseLean };
-  var started = performance.now();
-
-  function applyPose(t) {
-    if (idle) amp += (0.26 - amp) * 0.055;
-    else amp = 1;
-    var pose = POSES[move](t, amp);
-    rig.setAttribute('transform', pose.rig);
-    head.setAttribute('transform', pose.head);
-    armL.setAttribute('transform', pose.armL);
-    armR.setAttribute('transform', pose.armR);
-    legL.setAttribute('transform', pose.legL);
-    legR.setAttribute('transform', pose.legR);
-    tail.setAttribute('transform', pose.tail);
-    earL.setAttribute('transform', pose.earL);
-    earR.setAttribute('transform', pose.earR);
-    var sc = 1 - 0.32 * (pose.air || 0) * Math.min(1, amp + 0.2);
-    var sh = P.shadow;
-    shadow.setAttribute('transform', 'translate(' + sh[0] + ' ' + sh[1] + ') scale(' + n(sc) + ' 1) translate(' + (-sh[0]) + ' ' + (-sh[1]) + ')');
-    var hitAge = performance.now() - hitAt;
-    var pop = 0;
-    if (hitAge >= 0 && hitAge < 420) pop = Math.sin((hitAge / 420) * Math.PI);
-    var q = P.squash;
-    var psx = 1 + 0.055 * pop;
-    var psy = 1 - 0.07 * pop;
-    pulse.setAttribute('transform', 'translate(' + q[0] + ' ' + q[1] + ') scale(' + n(psx) + ' ' + n(psy) + ') translate(' + (-q[0]) + ' ' + (-q[1]) + ')');
-    var happy = pop > 0.25 || (!idle && move === 'hop' && amp > 0.55);
-    cat.classList.toggle('is-happy', happy);
-    cat.classList.toggle('is-idle', idle && amp < 0.72);
-  }
-
-  var raf = 0;
-  function frame(now) {
-    applyPose((now - started) / 1000);
-    raf = requestAnimationFrame(frame);
-  }
-  if (reduce) applyPose(0.18);
-  else raf = requestAnimationFrame(frame);
-
-  document.addEventListener('visibilitychange', function () {
-    if (reduce) return;
-    if (document.hidden) {
-      cancelAnimationFrame(raf);
-    } else {
-      started = performance.now();
-      raf = requestAnimationFrame(frame);
+  function glance() {
+    if (move !== 'idle' || !buttonCenter.x) {
+      cat.classList.remove('look-right');
+      return;
     }
-  });
+    var catBoxNow = cat.getBoundingClientRect();
+    var mid = catBoxNow.left + catBoxNow.width / 2;
+    var btn = stage.getBoundingClientRect().left + buttonCenter.x;
+    cat.classList.toggle('look-right', btn > mid);
+  }
 
   function setMove(name) {
     move = name;
-    cat.classList.remove('move-bounce', 'move-shimmy', 'move-hop', 'move-lean');
-    cat.classList.add('move-' + name);
-    if (reduce) applyPose(0.22);
+    frameEpoch = performance.now();
+    shownKey = '';
+    idle = name === 'idle';
+    cat.classList.toggle('is-idle', idle);
+    if (!idle) cat.classList.remove('look-right');
+    showFrame();
+    if (idle) glance();
   }
+
+  var raf = 0;
+  function frame() {
+    showFrame();
+    if (idle) glance();
+    raf = requestAnimationFrame(frame);
+  }
+  showFrame();
+  if (!reduce) raf = requestAnimationFrame(frame);
+
+  document.addEventListener('visibilitychange', function () {
+    if (reduce) return;
+    if (document.hidden) cancelAnimationFrame(raf);
+    else raf = requestAnimationFrame(frame);
+  });
 
   function arm(ms, fn) {
     var g = gen;
@@ -228,9 +111,9 @@
 
   function catBox() {
     var s = stage.getBoundingClientRect();
-    var b = silhouette.getBoundingClientRect();
-    var padX = 16;
-    var padY = 28;
+    var b = hit.getBoundingClientRect();
+    var padX = 12;
+    var padY = 16;
     return {
       left: b.left - s.left - padX,
       top: b.top - s.top - padY,
@@ -296,7 +179,7 @@
     var box = { left: base.x, top: base.y, right: base.x + w, bottom: base.y + h };
     if (fits(box, obstacles, m)) return base;
     var dirs = [[0, -1], [0, 1], [-1, 0], [1, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]];
-    var dist, d, nx, ny, b, pos;
+    var dist, d, pos, b;
     for (dist = 14; dist < Math.max(sw, sh); dist += 16) {
       for (d = 0; d < dirs.length; d++) {
         pos = clampPos(base.x + dirs[d][0] * dist, base.y + dirs[d][1] * dist);
@@ -347,7 +230,7 @@
 
   function beginCall() {
     stage.dataset.state = 'call';
-    idle = false;
+    if (move === 'idle') setMove(MOVES[moveI]);
     tilt(callGato);
     var size = fit(callGato);
     var pos = placeRandom(size.w, size.h, [catBox()]);
@@ -371,7 +254,7 @@
     buttonCenter = { x: pos.x + size / 2, y: pos.y + size / 2 };
     arm(rand(2000, 2500), function () {
       if (stage.dataset.state !== 'wait') return;
-      idle = true;
+      setMove('idle');
     });
   }
 
@@ -379,9 +262,6 @@
     if (stage.dataset.state !== 'wait') return;
     gen += 1;
     stage.dataset.state = 'reply';
-    idle = false;
-    amp = 1;
-    hitAt = performance.now();
     orb.classList.remove('is-on');
     orb.hidden = true;
     moveI = (moveI + 1) % MOVES.length;
@@ -420,7 +300,7 @@
     });
   });
 
-  setMove('bounce');
+  setMove('happy');
   stage.dataset.state = 'intro';
   arm(rand(2300, 2800), beginCall);
 })();

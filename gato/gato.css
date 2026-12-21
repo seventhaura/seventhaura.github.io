@@ -96,7 +96,7 @@ body {
   left: 50%;
   top: 48%;
   transform: translate(-50%, -50%);
-  width: min(360px, 62vw, 52dvh);
+  width: min(400px, 68vw, 56dvh);
   pointer-events: none;
 }
 .cat {
@@ -107,73 +107,28 @@ body {
 }
 
 .ink {
-  fill: #F7F4EC;
+  fill: #F6F3EA;
   stroke: #181818;
-  stroke-width: 3;
+  stroke-width: 2.55;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.eye { fill: #FFFcf6; }
-.pupil { fill: #181818; stroke: none; }
-.nose { fill: #181818; stroke: #181818; stroke-width: 1.6; stroke-linejoin: round; }
-.tip { fill: #181818; stroke: #181818; stroke-width: 2; stroke-linejoin: round; }
-.line {
+.line, .note {
   fill: none;
   stroke: #181818;
-  stroke-width: 2.4;
+  stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.whisker { stroke-width: 1.45; }
-.smile { stroke-width: 2.1; }
-.tail-ink {
-  fill: none;
-  stroke: #181818;
-  stroke-width: 9;
-  stroke-linecap: round;
-}
-.tail-fill {
-  fill: none;
-  stroke: #F7F4EC;
-  stroke-width: 5;
-  stroke-linecap: round;
-}
-.shadow { fill: rgba(14, 42, 58, 0.28); stroke: none; }
-.joy { opacity: 0; }
-.joy-line {
-  fill: none;
-  stroke: #181818;
-  stroke-width: 2.3;
-  stroke-linecap: round;
-}
-.eyes-happy { opacity: 0; }
-.cat.is-happy .eyes-open { opacity: 0; }
-.cat.is-happy .eyes-happy { opacity: 1; }
-
-.eyes-open {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: blink 4.8s infinite;
-}
-@keyframes blink {
-  0%, 42%, 48%, 100% { transform: scaleY(1); }
-  45% { transform: scaleY(0.08); }
-}
-
-.cat.move-bounce .joy-side,
-.cat.move-shimmy .joy-side,
-.cat.move-lean .joy-side {
-  animation: joyFlicker 0.62s ease-in-out infinite;
-}
-.cat.move-hop .joy-up,
-.cat.move-hop .joy-side {
-  animation: joyFlicker 0.72s ease-in-out infinite;
-}
-.cat.is-idle .joy { animation: none; opacity: 0; }
-@keyframes joyFlicker {
-  0%, 100% { opacity: 0; }
-  35%, 65% { opacity: 0.9; }
-}
+.dot, .spot { fill: #181818; stroke: none; }
+.catch { fill: #F6F3EA; stroke: none; }
+.hit { fill: none; stroke: none; pointer-events: none; }
+.cel { display: none; }
+.cel.is-on { display: block; }
+.shadow { fill: rgba(14, 42, 58, 0.26); stroke: none; transform-box: fill-box; transform-origin: center; }
+.cat.is-air .shadow { transform: scaleX(0.62); }
+.cels { transform-box: view-box; transform-origin: 180px 200px; }
+.cat.look-right .cels { transform: scaleX(-1); }
 
 /* ---------- callouts ---------- */
 .callout {
@@ -265,8 +220,6 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .sky__drift,
-  .eyes-open,
-  .joy,
   .callout.is-on,
   .callout.is-out,
   .orb.is-on { animation: none !important; }
