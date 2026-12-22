@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>gato</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#5BB8D0">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" as="image" type="image/webp"
+        imagesrcset="/assets/hero-sky-828.webp 828w, /assets/hero-sky-1440.webp 1440w, /assets/hero-sky-2048.webp 2048w, /assets/hero-sky-2560.webp 2560w"
+        imagesizes="(min-width: 1000px) 2560px, 100vw">
+  <link rel="preload" as="image" href="assets/pose-1.webp">
+  <link rel="preload" as="image" href="assets/pose-2.webp">
+  <link rel="preload" as="image" href="assets/pose-3.webp">
+  <link rel="preload" as="image" href="assets/pose-4.webp">
+  <link rel="stylesheet" href="gato.css">
+</head>
+<body>
+  <h1 class="visually-hidden">gato</h1>
+  <main class="stage" id="stage" data-state="intro">
+    <div class="sky" aria-hidden="true">
+      <div class="sky__drift">
+        <picture>
+          <source media="(orientation: portrait)" type="image/webp" sizes="100vw"
+                  srcset="/assets/hero-sky-port-828.webp 828w, /assets/hero-sky-port-1290.webp 1290w, /assets/hero-sky-port-1706.webp 1706w">
+          <source media="(orientation: portrait)" type="image/jpeg" sizes="100vw"
+                  srcset="/assets/hero-sky-port-828.jpg 828w, /assets/hero-sky-port-1290.jpg 1290w, /assets/hero-sky-port-1706.jpg 1706w">
+          <source type="image/webp" sizes="(min-width: 1000px) 2560px, 100vw"
+                  srcset="/assets/hero-sky-828.webp 828w, /assets/hero-sky-1440.webp 1440w, /assets/hero-sky-2048.webp 2048w, /assets/hero-sky-2560.webp 2560w">
+          <img class="sky__img" src="/assets/hero-sky-2560.jpg"
+               sizes="(min-width: 1000px) 2560px, 100vw"
+               srcset="/assets/hero-sky-828.jpg 828w, /assets/hero-sky-1440.jpg 1440w, /assets/hero-sky-2048.jpg 2048w, /assets/hero-sky-2560.jpg 2560w"
+               alt="" width="2560" height="1706" decoding="async" fetchpriority="high">
+        </picture>
+      </div>
+    </div>
+
+    <div class="cat-slot dance-prance is-dancing" id="cat">
+      <div class="shadow" aria-hidden="true"></div>
+      <div class="sprite">
+        <div class="turn">
+          <img class="kitten frame-a" src="assets/pose-1.webp" width="512" height="512" alt="A dancing cartoon cat">
+          <img class="kitten frame-b" src="assets/pose-1.webp" width="512" height="512" alt="" aria-hidden="true">
+        </div>
+      </div>
+      <svg class="spark" viewBox="0 0 360 420" aria-hidden="true">
+        <g class="spark-notes">
+          <path class="note-head" d="M58 78c0 10 14 12 14 2s-10-12-14-4z"/>
+          <path d="M72 78 V48 l16 6"/>
+          <path class="note-head" d="M286 64c0 10 14 12 14 2s-10-12-14-4z"/>
+          <path d="M300 64 V34 l16 6"/>
+        </g>
+        <g class="spark-arcs">
+          <path d="M48 168q16-16 28 6"/>
+          <path d="M36 196q18-14 26 8"/>
+          <path d="M292 160q18-18 30 4"/>
+          <path d="M304 190q16-12 22 8"/>
+          <path d="M150 46q10-16 22 2"/>
+          <path d="M186 38q8-14 18 4"/>
+        </g>
+      </svg>
+    </div>
+
+    <svg class="callout callout--gato" viewBox="0 0 250 86" role="img" aria-label="¡GATO!" lang="es">
+      <g class="inkletters">
+        <g transform="translate(6,6) rotate(-4 8 36)">
+          <circle cx="8" cy="12" r="3.2"/>
+          <path d="M8 24 L7 66"/>
+        </g>
+        <g transform="translate(28,4) rotate(2 18 36)">
+          <path d="M32 16 C12 8, 2 28, 8 46 C14 64, 32 68, 36 52 L18 50"/>
+        </g>
+        <g transform="translate(72,2) rotate(-3 18 36)">
+          <path d="M4 66 L18 8 L34 66"/>
+          <path d="M10 42 H28"/>
+        </g>
+        <g transform="translate(114,4) rotate(3 18 36)">
+          <path d="M2 16 H36"/>
+          <path d="M20 16 L17 66"/>
+        </g>
+        <g transform="translate(158,2) rotate(-2 18 36)">
+          <path d="M18 8 C36 12, 38 58, 18 66 C0 58, 0 14, 18 8"/>
+        </g>
+        <g transform="translate(206,6) rotate(2 8 36)">
+          <path d="M8 8 L9 46"/>
+          <circle cx="9" cy="60" r="3.2"/>
+        </g>
+      </g>
+    </svg>
+    <svg class="callout callout--reply" viewBox="0 0 548 86" role="img" aria-label="¡SIN ALÁMBRICO!" lang="es">
+      <g class="inkletters">
+        <g transform="translate(4,6)"><circle cx="8" cy="12" r="3"/><path d="M8 24 L7 66"/></g>
+        <g transform="translate(26,4) rotate(2 16 36)"><path d="M30 14 C10 6, 2 24, 16 34 C30 44, 32 56, 16 64 C6 70, 2 58, 8 52"/></g>
+        <g transform="translate(66,4)"><path d="M2 14 H22"/><path d="M12 14 L11 66"/><path d="M2 66 H22"/></g>
+        <g transform="translate(94,4) rotate(-2 16 36)"><path d="M4 66 L6 10 L30 66 L32 10"/></g>
+        <g transform="translate(148,2) rotate(-3 18 36)"><path d="M4 66 L18 8 L34 66"/><path d="M10 42 H28"/></g>
+        <g transform="translate(188,4) rotate(2 16 36)"><path d="M6 10 L8 66 L34 68"/></g>
+        <g transform="translate(228,2) rotate(1 18 36)"><path d="M12 0 L28 -2"/><path d="M4 66 L18 8 L34 66"/><path d="M10 42 H28"/></g>
+        <g transform="translate(270,4) rotate(-2 20 36)"><path d="M4 66 L6 10 L20 38 L34 10 L36 66"/></g>
+        <g transform="translate(314,4) rotate(2 16 36)"><path d="M6 66 L6 8 C28 8, 30 30, 8 34 C32 36, 30 66, 6 64"/></g>
+        <g transform="translate(352,4) rotate(-1 16 36)"><path d="M6 66 L6 8 C28 10, 28 32, 8 34 L30 66"/></g>
+        <g transform="translate(392,4)"><path d="M2 14 H22"/><path d="M12 14 L11 66"/><path d="M2 66 H22"/></g>
+        <g transform="translate(420,4) rotate(2 16 36)"><path d="M30 16 C10 8, 2 34, 8 54 C14 68, 30 64, 32 52"/></g>
+        <g transform="translate(458,2) rotate(-2 18 36)"><path d="M18 8 C36 12, 38 58, 18 66 C0 58, 0 14, 18 8"/></g>
+        <g transform="translate(506,6)"><path d="M8 8 L9 46"/><circle cx="9" cy="60" r="3"/></g>
+      </g>
+    </svg>
+    <button class="orb" type="button" hidden aria-label="Keep the cat dancing"></button>
+  </main>
+  <script src="gato.js"></script>
+</body>
+</html>
