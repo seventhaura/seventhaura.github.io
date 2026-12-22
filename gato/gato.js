@@ -23,6 +23,14 @@
   var gen = 0;
   var buttonCenter = { x: 0, y: 0 };
   var gatoBox = null;
+  var SCALE_SLOW = 1.35;
+  var SCALE_FAST = 0.97;
+  var heat = 0;
+  var scale = SCALE_SLOW;
+  var scaleTarget = SCALE_SLOW;
+  var scaleRaf = 0;
+  var orbShownAt = 0;
+  var lastTapAt = 0;
 
   ['assets/pose-1.webp', 'assets/pose-2.webp', 'assets/pose-3.webp', 'assets/pose-4.webp'].forEach(function (src) {
     var img = new Image();
@@ -30,6 +38,89 @@
   });
 
   function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+  function scaleFromHeat() {
+    return SCALE_SLOW + (SCALE_FAST - SCALE_SLOW) * heat;
+  }
+
+  function animKey(a) {
+    var el = a.effect && a.effect.target;
+    return (el && el.className ? el.className : '') + '|' + a.animationName;
+  }
+
+  function phaseMap(root) {
+    var map = {};
+    root.getAnimations({ subtree: true }).forEach(function (a) {
+      if (!a.effect || !a.effect.getComputedTiming) return;
+      var dur = a.effect.getComputedTiming().duration;
+      if (!dur || !isFinite(dur)) return;
+      map[animKey(a)] = ((a.currentTime || 0) % dur) / dur;
+    });
+    return map;
+  }
+
+  function restorePhase(root, map) {
+    root.getAnimations({ subtree: true }).forEach(function (a) {
+      var p = map[animKey(a)];
+      if (p == null || !a.effect || !a.effect.getComputedTiming) return;
+      var dur = a.effect.getComputedTiming().duration;
+      if (!dur || !isFinite(dur)) return;
+      a.currentTime = p * dur;
+    });
+  }
+
+  /* Keep the pose cycle where it is so a tempo change does not restart the cel swap. */
+  function applyScale(next) {
+    var map = phaseMap(cat);
+    scale = next;
+    document.documentElement.style.setProperty('--dance-scale', next.toFixed(3));
+    void cat.offsetWidth;
+    restorePhase(cat, map);
+  }
+
+  function rampScale(target) {
+    scaleTarget = target;
+    if (scaleRaf) return;
+    var last = 0;
+    function tick(now) {
+      if (!last) last = now;
+      var dt = Math.min(40, now - last);
+      last = now;
+      var diff = scaleTarget - scale;
+      if (Math.abs(diff) < 0.01) {
+        applyScale(scaleTarget);
+        scaleRaf = 0;
+        return;
+      }
+      applyScale(scale + diff * Math.min(1, dt / 260));
+      scaleRaf = requestAnimationFrame(tick);
+    }
+    scaleRaf = requestAnimationFrame(tick);
+  }
+
+  function commitTempo() {
+    var next = scaleFromHeat();
+    if (Math.abs(next - scale) < 0.012 && Math.abs(next - scaleTarget) < 0.012) return;
+    rampScale(next);
+  }
+
+  function noteTap(now) {
+    var reaction = orbShownAt ? now - orbShownAt : 1800;
+    var cadence = lastTapAt ? now - lastTapAt : 4000;
+    lastTapAt = now;
+    var reactionHeat = clamp01((1500 - reaction) / (1500 - 400));
+    var cadenceHeat = clamp01((3600 - cadence) / (3600 - 1800));
+    var sample = reactionHeat > cadenceHeat ? reactionHeat : cadenceHeat;
+    if (reaction > 1500) sample = Math.min(sample, 0.2);
+    heat = heat * 0.35 + sample * 0.65;
+    commitTempo();
+  }
+
+  function beat(slowLo, slowHi, fastLo, fastHi) {
+    return rand(slowLo + (fastLo - slowLo) * heat, slowHi + (fastHi - slowHi) * heat);
+  }
 
   function setMove(name) {
     move = name;
@@ -194,7 +285,7 @@
     var pos = placeRandom(size.w, size.h, [catBox()]);
     show(callGato, pos);
     gatoBox = inflate({ left: pos.x, top: pos.y, right: pos.x + size.w, bottom: pos.y + size.h }, 28);
-    arm(rand(520, 860), beginWait);
+    arm(beat(520, 860, 380, 620), beginWait);
   }
 
   function beginWait() {
@@ -210,14 +301,18 @@
     void orb.offsetWidth;
     orb.classList.add('is-on');
     buttonCenter = { x: pos.x + size / 2, y: pos.y + size / 2 };
+    orbShownAt = performance.now();
     arm(rand(2000, 2500), function () {
       if (stage.dataset.state !== 'wait') return;
       setMove('idle');
+      heat = 0;
+      commitTempo();
     });
   }
 
   function onPress() {
     if (stage.dataset.state !== 'wait') return;
+    noteTap(performance.now());
     gen += 1;
     stage.dataset.state = 'reply';
     orb.classList.remove('is-on');
@@ -230,10 +325,10 @@
     if (gatoBox) obstacles.push(gatoBox);
     var pos = placeNear(buttonCenter.x, buttonCenter.y, size.w, size.h, obstacles);
     show(callReply, pos);
-    arm(rand(1250, 1750), function () {
+    arm(beat(1250, 1750, 900, 1180), function () {
       dismiss(callGato);
       dismiss(callReply);
-      arm(280, beginCall);
+      arm(280 - heat * 120, beginCall);
     });
   }
 

@@ -15,6 +15,8 @@
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-l: env(safe-area-inset-left, 0px);
   --safe-r: env(safe-area-inset-right, 0px);
+  /* 1 = the previous quick tempo. 1.35 is the relaxed default. */
+  --dance-scale: 1.35;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -154,7 +156,7 @@ body {
   stroke-linejoin: round;
 }
 .note-head { fill: #181818; stroke: none; }
-.cat-slot.is-dancing .spark { animation: sparkle 0.7s ease-in-out infinite; }
+.cat-slot.is-dancing .spark { animation: sparkle calc(0.7s * var(--dance-scale)) ease-in-out infinite; }
 @keyframes sparkle {
   0%, 100% { opacity: 0; transform: translateY(4px) rotate(-6deg); }
   45%, 60% { opacity: 0.9; transform: translateY(0) rotate(4deg); }
@@ -162,9 +164,9 @@ body {
 
 /* Facing changes on .turn with step-end so scaleX never eases through 0. */
 
-.cat-slot.dance-prance .sprite { animation: prance 0.46s ease-in-out infinite; }
-.cat-slot.dance-prance .turn { animation: flip-hold 0.92s step-end infinite; }
-.cat-slot.dance-prance .shadow { animation: shadow-prance 0.46s ease-in-out infinite; }
+.cat-slot.dance-prance .sprite { animation: prance calc(0.46s * var(--dance-scale)) ease-in-out infinite; }
+.cat-slot.dance-prance .turn { animation: flip-hold calc(0.92s * var(--dance-scale)) step-end infinite; }
+.cat-slot.dance-prance .shadow { animation: shadow-prance calc(0.46s * var(--dance-scale)) ease-in-out infinite; }
 @keyframes prance {
   0%, 100% { transform: translate(0, 1%) rotate(-5deg) scale(1.07, 0.9); }
   42%      { transform: translate(1%, -13%) rotate(6deg) scale(0.93, 1.1); }
@@ -176,9 +178,9 @@ body {
   68%      { transform: translateX(-50%) scaleX(1.02); opacity: 0.7; }
 }
 
-.cat-slot.dance-disco .sprite { animation: disco 0.56s ease-in-out infinite; }
-.cat-slot.dance-disco .turn { animation: flip-hold 1.12s step-end infinite; }
-.cat-slot.dance-disco .shadow { animation: shadow-disco 0.56s ease-in-out infinite; }
+.cat-slot.dance-disco .sprite { animation: disco calc(0.56s * var(--dance-scale)) ease-in-out infinite; }
+.cat-slot.dance-disco .turn { animation: flip-hold calc(1.12s * var(--dance-scale)) step-end infinite; }
+.cat-slot.dance-disco .shadow { animation: shadow-disco calc(0.56s * var(--dance-scale)) ease-in-out infinite; }
 @keyframes disco {
   0%, 100% { transform: translate(-6%, 1%) rotate(-9deg) scale(1.05, 0.93); }
   40%      { transform: translate(1%, -9%) rotate(2deg) scale(0.95, 1.08); }
@@ -190,10 +192,10 @@ body {
   72%      { transform: translateX(-50%) scaleX(1.1); opacity: 0.9; }
 }
 
-.cat-slot.dance-hop .sprite { animation: hop 0.84s cubic-bezier(0.33, 0.08, 0.28, 1) infinite; }
-.cat-slot.dance-hop .frame-a { animation: hop-a 0.84s step-end infinite; }
-.cat-slot.dance-hop .frame-b { animation: hop-b 0.84s step-end infinite; }
-.cat-slot.dance-hop .shadow { animation: shadow-hop 0.84s ease-in-out infinite; }
+.cat-slot.dance-hop .sprite { animation: hop calc(0.84s * var(--dance-scale)) cubic-bezier(0.33, 0.08, 0.28, 1) infinite; }
+.cat-slot.dance-hop .frame-a { animation: hop-a calc(0.84s * var(--dance-scale)) step-end infinite; }
+.cat-slot.dance-hop .frame-b { animation: hop-b calc(0.84s * var(--dance-scale)) step-end infinite; }
+.cat-slot.dance-hop .shadow { animation: shadow-hop calc(0.84s * var(--dance-scale)) ease-in-out infinite; }
 @keyframes hop {
   0%, 15%   { transform: translate(0, 1%) rotate(-2deg) scale(1.1, 0.86); }
   38%       { transform: translate(-2%, -20%) rotate(-6deg) scale(0.92, 1.12); }
@@ -216,11 +218,11 @@ body {
   78%, 100% { transform: translateX(-50%) scaleX(1.24); opacity: 1; }
 }
 
-.cat-slot.dance-jig .sprite { animation: jig 0.44s ease-in-out infinite; }
-.cat-slot.dance-jig .turn { animation: flip-hold 0.88s step-end infinite; }
-.cat-slot.dance-jig .frame-a { animation: jig-a 0.88s step-end infinite; }
-.cat-slot.dance-jig .frame-b { animation: jig-b 0.88s step-end infinite; }
-.cat-slot.dance-jig .shadow { animation: shadow-jig 0.44s ease-in-out infinite; }
+.cat-slot.dance-jig .sprite { animation: jig calc(0.44s * var(--dance-scale)) ease-in-out infinite; }
+.cat-slot.dance-jig .turn { animation: flip-hold calc(0.88s * var(--dance-scale)) step-end infinite; }
+.cat-slot.dance-jig .frame-a { animation: jig-a calc(0.88s * var(--dance-scale)) step-end infinite; }
+.cat-slot.dance-jig .frame-b { animation: jig-b calc(0.88s * var(--dance-scale)) step-end infinite; }
+.cat-slot.dance-jig .shadow { animation: shadow-jig calc(0.44s * var(--dance-scale)) ease-in-out infinite; }
 @keyframes jig {
   0%, 100% { transform: translate(0, 1%) rotate(-8deg) scale(1.06, 0.9); }
   38%      { transform: translate(1%, -10%) rotate(7deg) scale(0.95, 1.08); }
@@ -251,7 +253,7 @@ body {
   visibility: hidden;
   animation: none;
 }
-.cat-slot.dance-idle .sprite { animation: idle-bob 1.2s ease-in-out infinite; }
+.cat-slot.dance-idle .sprite { animation: idle-bob calc(1.2s * var(--dance-scale)) ease-in-out infinite; }
 .cat-slot.dance-idle .spark { opacity: 0; animation: none; }
 @keyframes idle-bob {
   0%, 100% { transform: translate(0, 0) rotate(-1.6deg) scale(1, 1); }
