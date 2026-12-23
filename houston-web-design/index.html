@@ -28,8 +28,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/site.css?v=20261223e">
-  <link rel="stylesheet" href="/seo.css?v=20261223e">
+  <link rel="stylesheet" href="/site.css?v=20261223f">
+  <link rel="stylesheet" href="/studio.css?v=20261223i">
+  <link rel="stylesheet" href="/seo.css?v=20261223f">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -124,7 +125,7 @@
   </script>
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body data-nav="" data-scene="sky" class="shop-sky seo-page">
+<body data-nav="" data-scene="sky" class="studio shop-sky seo-page">
   <div class="shop-skybg" aria-hidden="true">
     <picture>
       <source media="(orientation: portrait)" type="image/webp" sizes="100vw" srcset="/assets/hero-sky-port-828.webp 828w, /assets/hero-sky-port-1290.webp 1290w, /assets/hero-sky-port-1706.webp 1706w">
@@ -133,16 +134,30 @@
       <img src="/assets/hero-sky-2560.jpg" alt="" width="2560" height="1706" srcset="/assets/hero-sky-828.jpg 828w, /assets/hero-sky-1440.jpg 1440w, /assets/hero-sky-2048.jpg 2048w, /assets/hero-sky-2560.jpg 2560w">
     </picture>
     <div class="scrim"></div>
+    <div class="cursor-grid studio-grid" aria-hidden="true"></div>
   </div>
   <a class="skip-link" href="#content">Skip to content</a>
 
-  <header class="site-head site-head--plain seo-head">
+  <header class="site-head site-head--plain">
     <a class="brand" href="/" aria-label="SEVENTHAURA, home"><img src="/assets/logo-mark-white.svg" alt=""></a>
-    <div class="seo-head__actions">
-      <a class="seo-head__home" href="/">Home</a>
-      <a class="cta glass" href="/start/"><span class="cta__text" data-text="Start a Project">Start a Project</span><span class="cta__dot" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-    </div>
+    <nav class="nav-links" id="main-nav" aria-label="Primary">
+      <a href="/start/">Start a Project</a>
+      <a href="/shop/">Shop</a>
+      <a href="/about/">About</a>
+    </nav>
+    <button class="menu-btn menu-btn--plain" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet">
+      <span class="menu-btn__label">Menu</span>
+    </button>
   </header>
+  <div class="sheet sheet--plain" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <nav aria-label="Primary (mobile)">
+      <ul>
+        <li><a href="/start/">Start a Project</a></li>
+        <li><a href="/shop/">Shop</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+    </nav>
+  </div>
 
   <main id="content">
     <div class="panel glass panel--wide seo-panel">
@@ -247,8 +262,9 @@
     <div class="wrap foot-simple">
       <a class="mark" href="/" aria-label="SEVENTHAURA, home"></a>
       <nav class="foot-links" aria-label="Visit">
-        <a href="/start/">Start a project</a>
-        <a href="mailto:contact@seventhaura.com">contact@seventhaura.com</a>
+        <a href="/start/">Start a Project</a>
+        <a href="/shop/">Shop</a>
+        <a href="/about/">About</a>
       </nav>
       <div class="foot-social">
         <a href="https://www.instagram.com/seventhaura" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -263,6 +279,7 @@
     </div>
   </footer>
 
-  <script src="/site.js?v=20261223e" defer></script>
+  <script src="/site.js?v=20261223f" defer></script>
+  <script src="/studio-grid.js?v=20261223f" defer></script>
 </body>
 </html>

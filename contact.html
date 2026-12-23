@@ -24,10 +24,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/site.css?v=20261223e">
+  <link rel="stylesheet" href="/site.css?v=20261223f">
+  <link rel="stylesheet" href="/studio.css?v=20261223i">
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body data-nav="contact" data-scene="sky" class="shop-sky">
+<body data-nav="contact" data-scene="sky" class="studio shop-sky">
   <div class="shop-skybg" aria-hidden="true">
     <picture>
       <source media="(orientation: portrait)" type="image/webp" sizes="100vw" srcset="/assets/hero-sky-port-828.webp 828w, /assets/hero-sky-port-1290.webp 1290w, /assets/hero-sky-port-1706.webp 1706w">
@@ -36,6 +37,7 @@
       <img src="/assets/hero-sky-2560.jpg" alt="" width="2560" height="1706" srcset="/assets/hero-sky-828.jpg 828w, /assets/hero-sky-1440.jpg 1440w, /assets/hero-sky-2048.jpg 2048w, /assets/hero-sky-2560.jpg 2560w">
     </picture>
     <div class="scrim"></div>
+    <div class="cursor-grid studio-grid" aria-hidden="true"></div>
   </div>
     <a class="skip-link" href="#content">Skip to content</a>
 
@@ -65,7 +67,7 @@
 
     <header class="intro wrap">
       <p class="mono kicker">Contact</p>
-      <h1 class="page-title">Start a <span class="em">project.</span></h1>
+      <h1 class="page-title">Start a project.</h1>
       <p class="lede" style="margin-top:18px">Write to <a href="mailto:contact@seventhaura.com">contact@seventhaura.com</a>, or use the form.</p>
       <p class="prose" style="margin-top:14px"><a href="/socials.html">Socials</a></p>
     </header>
@@ -81,12 +83,11 @@
         <label class="field"><span class="mono">Project type</span>
           <select name="project_type" required>
             <option value="" selected disabled>Choose</option>
-            <option>Film &amp; Motion</option>
-            <option>Photography</option>
-            <option>Digital Experiences</option>
-            <option>Real Estate</option>
-            <option>Shop</option>
-            <option>Something else</option>
+            <option>Photography, videography &amp; production</option>
+            <option>Websites &amp; digital design</option>
+            <option>Creative direction &amp; brand systems</option>
+            <option>Merch, apparel &amp; simple apps</option>
+            <option>Custom project</option>
           </select>
         </label>
         <label class="field"><span class="mono">Link</span><input name="link" type="text" inputmode="url" placeholder="https://" autocomplete="url"></label>
@@ -123,6 +124,7 @@
     </div>
   </footer>
 
-  <script src="/site.js?v=20261223e" defer></script>
+  <script src="/site.js?v=20261223f" defer></script>
+  <script src="/studio-grid.js?v=20261223f" defer></script>
 </body>
 </html>
