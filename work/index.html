@@ -22,11 +22,11 @@
   <link rel="apple-touch-icon" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/site.css?v=20261223c">
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body data-nav="work" data-scene="sky" class="shop-sky">
+<body data-nav="work" data-scene="sky" class="shop-sky oeuvre-page">
   <div class="shop-skybg" aria-hidden="true">
     <picture>
       <source media="(orientation: portrait)" type="image/webp" sizes="100vw" srcset="/assets/hero-sky-port-828.webp 828w, /assets/hero-sky-port-1290.webp 1290w, /assets/hero-sky-port-1706.webp 1706w">
@@ -38,7 +38,7 @@
   </div>
     <a class="skip-link" href="#content">Skip to content</a>
 
-  <header class="site-head site-head--plain">
+  <header class="site-head site-head--plain site-head--shop">
     <a class="brand" href="/" aria-label="SEVENTHAURA, home"><img src="/assets/logo-mark-white.svg" alt=""></a>
     <nav class="nav-links" id="main-nav" aria-label="Primary">
       <a href="/work/" aria-current="page">Oeuvre</a>
@@ -50,7 +50,7 @@
       <span class="menu-btn__label">Menu</span>
     </button>
   </header>
-  <div class="sheet sheet--plain" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="sheet sheet--plain sheet--shop" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
     <nav aria-label="Primary (mobile)">
       <ul>
         <li><a href="/work/" aria-current="page">Oeuvre</a></li>
@@ -62,24 +62,81 @@
   </div>
 
   <main id="content">
-    <div class="panel glass panel--wide">
+    <div class="panel glass panel--wide oeuvre-panel">
 
-    <header class="intro wrap">
-      <p class="mono kicker">Selected</p>
-      <h1 class="page-title">Work.</h1>
+    <header class="oeuvre-hero">
+      <div class="oeuvre-hero__meta">
+        <p class="mono">OEUVRE</p>
+        <p class="mono">Houston · 29.76°N 95.37°W</p>
+      </div>
+      <h1 class="oeuvre-hero__title">
+        <span class="oeuvre-hero__word">Oeuvre.</span>
+        <span class="oeuvre-hero__gloss">the body of work.</span>
+      </h1>
     </header>
-    <section class="block wrap" style="padding-top:0">
-      <ul class="work-grid">
-        <li><a class="work-card work-card--type" href="/work/artist-showcase.html"><p class="mono">01</p><h2>Artist Showcase</h2><p>In progress.</p></a></li>
-        <li><a class="work-card work-card--type" href="/work/music-video.html"><p class="mono">02</p><h2>Music Video</h2><p>In progress.</p></a></li>
-        <li><a class="work-card work-card--type" href="/work/portraiture.html"><p class="mono">03</p><h2>Portrait</h2><p>In progress.</p></a></li>
-        <li><a class="work-card work-card--type" href="/work/wedding.html"><p class="mono">04</p><h2>Wedding</h2><p>In progress.</p></a></li>
-        <li><a class="work-card work-card--type" href="/work/digital.html"><p class="mono">05</p><h2>Website</h2><p>In progress.</p></a></li>
-        <li><a class="work-card work-card--type" href="/work/listing.html"><p class="mono">06</p><h2>Listing</h2><p>In progress.</p></a></li>
-      </ul>
+
+    <section class="oeuvre-mission" aria-labelledby="belief-label">
+      <p class="mono oeuvre-mission__label" id="belief-label">BELIEF</p>
+      <div class="oeuvre-mission__copy">
+        <p>We believe art lives within every soul, within you. It's not just something you create it's who you are.</p>
+        <p>We exist to affirm that truth, to remind you (and the world) to embrace your creative essence and pursue your one wild and precious life boldly.</p>
+        <p>Every piece we make is a quiet invitation: see the beauty around you, carry your inner art outward, and live as the masterpiece you already are.</p>
+      </div>
     </section>
 
-  
+    <section class="oeuvre-poem" aria-label="The line">
+      <blockquote>
+        <p>seventhaura is the belief<br>
+        that art lives<br>
+        within every soul,<br>
+        within you.</p>
+        <p>as you pursue<br>
+        your one wild and precious life<br>
+        believe this about yourself...</p>
+        <p class="oeuvre-poem__close">i am art.</p>
+      </blockquote>
+    </section>
+
+    <p class="oeuvre-dict">
+      <span>SEVENTHAURA · seventh-are-'uhh' · noun</span>
+      <span>Where art lives.</span>
+    </p>
+
+    <section class="oeuvre-practices" aria-labelledby="practices-label">
+      <h2 class="visually-hidden" id="practices-label">Practices</h2>
+      <ol class="oeuvre-index">
+        <li>
+          <span class="mono oeuvre-index__no">01</span>
+          <h3>Film &amp; Motion</h3>
+          <p>Artist showcases, documentary profiles, music videos.</p>
+        </li>
+        <li>
+          <span class="mono oeuvre-index__no">02</span>
+          <h3>Photography</h3>
+          <p>Editorial portraits, campaigns, events, real estate.</p>
+        </li>
+        <li>
+          <span class="mono oeuvre-index__no">03</span>
+          <h3>Brand &amp; Editorial</h3>
+          <p>Creative direction, visual identity, studio production.</p>
+        </li>
+        <li>
+          <span class="mono oeuvre-index__no">04</span>
+          <h3>Web &amp; Apps</h3>
+          <p>Custom studio websites, storefronts, digital products.</p>
+        </li>
+        <li>
+          <span class="mono oeuvre-index__no">05</span>
+          <h3>Apparel &amp; Objects</h3>
+          <p>Small-batch Houston streetwear and studio pieces.</p>
+        </li>
+      </ol>
+      <section class="oeuvre-archive" id="archive" aria-label="Archive">
+        <p class="mono">ARCHIVE</p>
+        <p>Selected works curated in Houston.</p>
+      </section>
+    </section>
+
     </div>
   </main>
 
