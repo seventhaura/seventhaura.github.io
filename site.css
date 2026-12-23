@@ -841,6 +841,15 @@ select {
 }
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 2px; }
 .page-title--s { font-size: clamp(42px, 6vw, 76px); max-width: 16ch; }
+.product,
+.product--look,
+.product > *,
+.product--look > * { min-width: 0; }
+.page-title--fit {
+  max-width: 100%;
+  font-size: clamp(28px, 2.9vw, 44px);
+  letter-spacing: -0.045em;
+}
 .legal h2 {
   margin: 2.1em 0 0.55em;
   font-size: 13px;
