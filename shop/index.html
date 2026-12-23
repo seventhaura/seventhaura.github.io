@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/site.css">
   <script type="application/ld+json">
   {
@@ -61,7 +61,7 @@
   
   <a class="skip-link" href="#content">Skip to content</a>
 
-  <header class="site-head site-head--plain">
+  <header class="site-head site-head--plain site-head--shop">
     <a class="brand" href="/" aria-label="SEVENTHAURA, home"><img src="/assets/logo-mark-white.svg" alt=""></a>
     <nav class="nav-links" id="main-nav" aria-label="Primary">
       <a href="/work/">Oeuvre</a>
@@ -73,7 +73,7 @@
       <span class="menu-btn__label">Menu</span>
     </button>
   </header>
-  <div class="sheet sheet--plain" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="sheet sheet--plain sheet--shop" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
     <nav aria-label="Primary (mobile)">
       <ul>
         <li><a href="/work/">Oeuvre</a></li>
@@ -85,18 +85,106 @@
   </div>
 
   <main id="content">
-    <div class="panel glass panel--wide">
+    <div class="panel glass panel--wide shop-panel-collection">
 
     <header class="intro wrap shop-intro">
-      <h1 class="kicker shop-collection">SEVENTHAURA collection 3 / 005</h1>
+      <h1 class="shop-collection">
+        <span class="shop-collection__lockup">
+          <span class="shop-collection__brand">SEVENTHAURA</span>
+          <span class="shop-collection__name">collection</span>
+        </span>
+        <span class="shop-collection__edition">3 / 005</span>
+      </h1>
     </header>
-    <section class="block wrap shop-collection-block" style="padding-top:0" aria-label="SEVENTHAURA collection">
+    <section class="block wrap shop-collection-block" aria-label="SEVENTHAURA collection">
       <ul class="shop-collection-grid">
-        <li><a class="shop-card" href="/shop/topper.html"><picture><source srcset="/assets/shop/cut-topper-red.webp" type="image/webp"><img src="/assets/shop/cut-topper-red.png" width="1000" height="1000" alt="Red TOPPER short fisherman beanie with SEVENTHAURA embroidered in white on the cuff, Houston streetwear"></picture><h2>TOPPER</h2><p>Beanie · $30</p><span class="shop-card__meta">Eight colors</span></a></li>
-        <li><a class="shop-card" href="/shop/embroidered-heavyweight.html"><picture><source srcset="/assets/shop/cut-embroidered-heavyweight.webp" type="image/webp"><img src="/assets/shop/cut-embroidered-heavyweight.png" width="1000" height="1000" alt="Chocolate brown 16.5 oz heavyweight hoodie with SEVENTHAURA embroidered in black across the chest"></picture><h2>EMBROIDERED HEAVYWEIGHT</h2><p>Hoodie · From $53</p><span class="shop-card__meta">Five colors</span></a></li>
-        <li><a class="shop-card" href="/shop/seventhaura-hat.html"><picture><source srcset="/assets/shop/cut-blue-cap-front.webp" type="image/webp"><img src="/assets/shop/cut-blue-cap-front.png" width="1000" height="1000" alt="Natural five-panel cap with royal blue brim and SEVENTHAURA in 3D puff embroidery"></picture><h2>SEVENTHAURA HAT</h2><p>Hat · $35</p><span class="shop-card__meta">Royal / Natural</span></a></li>
-        <li><a class="shop-card" href="/shop/backgroundnoise.html"><picture><source srcset="/assets/shop/cut-backgroundnoise-podcast-t.webp" type="image/webp"><img src="/assets/shop/cut-backgroundnoise-podcast-t.png" width="1000" height="1000" alt="Black oversized organic cotton tee printed &quot;Future guest on the BACKGROUNDNOISE podcast.&quot;"></picture><h2>BACKGROUNDNOISE TEE</h2><p>Tee · From $35</p></a></li>
-        <li><a class="shop-card" href="/shop/i-am-art.html"><picture><source srcset="/assets/shop/cut-i-am-art-t-2026.webp" type="image/webp"><img src="/assets/shop/cut-i-am-art-t-2026.png" width="1000" height="1000" alt="Heather grey oversized organic cotton tee with &quot;i am art.&quot; printed small near the heart"></picture><h2>I AM ART TEE</h2><p>Tee · From $45</p></a></li>
+        <li>
+          <a class="shop-card shop-card--topper" href="/shop/topper.html">
+            <span class="shop-card__stage">
+              <picture><source srcset="/assets/shop/cut-topper-red.webp" type="image/webp"><img src="/assets/shop/cut-topper-red.png" width="1000" height="1000" alt="Red TOPPER short fisherman beanie with SEVENTHAURA embroidered in white on the cuff, Houston streetwear"></picture>
+            </span>
+            <span class="shop-card__body">
+              <h2>TOPPER</h2>
+              <p>Beanie · $30</p>
+              <span class="shop-card__swatches" aria-label="Eight colors">
+                <i style="--swatch:#c62828"></i>
+                <i style="--swatch:#6b4a38"></i>
+                <i style="--swatch:#1a1a1a"></i>
+                <i style="--swatch:#2c4d57"></i>
+                <i style="--swatch:#3d5344"></i>
+                <i style="--swatch:#e0a020"></i>
+                <i class="is-light" style="--swatch:#b0aeab"></i>
+                <i class="is-light" style="--swatch:#e6d8be"></i>
+              </span>
+              <span class="shop-card__buy">View &amp; Buy →</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="shop-card shop-card--hoodie" href="/shop/embroidered-heavyweight.html">
+            <span class="shop-card__stage">
+              <picture><source srcset="/assets/shop/cut-embroidered-heavyweight.webp" type="image/webp"><img src="/assets/shop/cut-embroidered-heavyweight.png" width="1000" height="1000" alt="Chocolate brown 16.5 oz heavyweight hoodie with SEVENTHAURA embroidered in black across the chest"></picture>
+            </span>
+            <span class="shop-card__body">
+              <h2>EMBROIDERED HEAVYWEIGHT</h2>
+              <p>Hoodie · From $53</p>
+              <span class="shop-card__swatches" aria-label="Five colors">
+                <i style="--swatch:#4e3d33"></i>
+                <i style="--swatch:#1a1a1a"></i>
+                <i style="--swatch:#4a4a4a"></i>
+                <i class="is-light" style="--swatch:#9bb8b0"></i>
+                <i class="is-light" style="--swatch:#e8e0cc"></i>
+              </span>
+              <span class="shop-card__buy">View &amp; Buy →</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="shop-card shop-card--hat" href="/shop/seventhaura-hat.html">
+            <span class="shop-card__stage">
+              <picture><source srcset="/assets/shop/cut-blue-cap-front.webp" type="image/webp"><img src="/assets/shop/cut-blue-cap-front.png" width="1000" height="1000" alt="Natural five-panel cap with royal blue brim and SEVENTHAURA in 3D puff embroidery"></picture>
+            </span>
+            <span class="shop-card__body">
+              <h2>SEVENTHAURA HAT</h2>
+              <p>Hat · $35</p>
+              <span class="shop-card__swatches" aria-label="Royal / Natural">
+                <i class="is-light" style="--swatch:#efe6d2"></i>
+                <i style="--swatch:#2b4c9b"></i>
+              </span>
+              <span class="shop-card__buy">View &amp; Buy →</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="shop-card shop-card--tee" href="/shop/backgroundnoise.html">
+            <span class="shop-card__stage">
+              <picture><source srcset="/assets/shop/cut-backgroundnoise-podcast-t.webp" type="image/webp"><img src="/assets/shop/cut-backgroundnoise-podcast-t.png" width="1000" height="1000" alt="Black oversized organic cotton tee printed &quot;Future guest on the BACKGROUNDNOISE podcast.&quot;"></picture>
+            </span>
+            <span class="shop-card__body">
+              <h2>BACKGROUNDNOISE TEE</h2>
+              <p>Tee · From $35</p>
+              <span class="shop-card__swatches" aria-label="Black">
+                <i style="--swatch:#1a1a1a"></i>
+              </span>
+              <span class="shop-card__buy">View &amp; Buy →</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="shop-card shop-card--tee" href="/shop/i-am-art.html">
+            <span class="shop-card__stage">
+              <picture><source srcset="/assets/shop/cut-i-am-art-t-2026.webp" type="image/webp"><img src="/assets/shop/cut-i-am-art-t-2026.png" width="1000" height="1000" alt="Heather grey oversized organic cotton tee with &quot;i am art.&quot; printed small near the heart"></picture>
+            </span>
+            <span class="shop-card__body">
+              <h2>I AM ART TEE</h2>
+              <p>Tee · From $45</p>
+              <span class="shop-card__swatches" aria-label="Heather grey">
+                <i class="is-light" style="--swatch:#b7b7b4"></i>
+              </span>
+              <span class="shop-card__buy">View &amp; Buy →</span>
+            </span>
+          </a>
+        </li>
       </ul>
       <p class="notice">All sales are final. No refunds or exchanges on custom or art merchandise. Please review your order carefully before purchase.</p>
     </section>
