@@ -357,6 +357,21 @@ html:not(.js) .clock, html:not(.js) .sep--clock { display: none; }
   opacity: 1;
 }
 .stack-line, .stack .cta { opacity: 1; }
+.hero-routes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 10px;
+  max-width: min(96vw, 920px);
+}
+.hero-routes .cta {
+  flex: 0 0 auto;
+  min-width: 148px;
+  justify-content: space-between;
+  white-space: nowrap;
+  padding-left: 18px;
+}
 .stack-line {
   font-family: var(--mono);
   font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
@@ -392,4 +407,6 @@ html:not(.js) .clock, html:not(.js) .sep--clock { display: none; }
   .menu-btn--plain { display: inline-flex; }
   .bottom { flex-direction: column; align-items: flex-start; gap: 18px; }
   .sig { font-size: 32px; }
+  .hero-routes { width: min(100%, 320px); flex-direction: column; }
+  .hero-routes .cta { width: 100%; min-width: 0; height: 48px; white-space: nowrap; }
 }

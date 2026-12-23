@@ -908,6 +908,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offs
 .cta--nav { height: 42px; margin-left: 12px; flex: none; }
 .cta--buy:hover { background: #e14e18; }
 .buy-note { margin-top: 12px; max-width: 28rem; }
+.product .buy-note,
+.product--look .buy-note {
+  max-width: 28rem;
+  font-size: 13px;
+  line-height: 1.55;
+}
 .scene .cta, .page-404 .cta { color: var(--paper); }
 
 /* footer */
@@ -1212,4 +1218,68 @@ body.shop-sky .product--look .color-picker__name { color: var(--paper); }
 }
 @media (max-width: 560px) {
   .product-gallery__thumbs button { flex-basis: 68px; width: 68px; height: 68px; }
+}
+
+/* ---------- unified five-piece shop collection ---------- */
+.shop-intro {
+  padding-top: clamp(18px, 3vw, 32px);
+  padding-bottom: 4px;
+}
+.shop-collection {
+  margin: 0;
+  max-width: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: none;
+}
+.shop-collection-block { padding-bottom: clamp(20px, 3vw, 32px); }
+body.shop-sky #notify.block { padding-top: clamp(28px, 4vw, 48px); }
+.shop-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(22px, 3vw, 36px) clamp(12px, 1.6vw, 20px);
+}
+.shop-collection-grid .shop-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  max-height: min(34vh, 280px);
+  object-fit: contain;
+  background: transparent;
+  padding: 6px 2px 2px;
+  margin-inline: auto;
+}
+.shop-collection-grid .shop-card h2 {
+  margin-top: 12px;
+  min-height: 2.5em;
+  font-size: clamp(12px, 1.05vw, 15px);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+.shop-collection-grid .shop-card p { margin-top: 6px; }
+body.shop-sky .shop-collection-grid .shop-card h2,
+body.shop-sky .shop-collection-grid .shop-card p,
+body.shop-sky .shop-collection-grid .shop-card__meta { color: var(--paper); text-shadow: none; }
+body.shop-sky .shop-collection-grid .shop-card p,
+body.shop-sky .shop-collection-grid .shop-card__meta { color: var(--paper-80); }
+body.shop-sky .shop-collection-grid .shop-card img {
+  filter: drop-shadow(0 18px 22px rgba(14, 42, 58, 0.38)) drop-shadow(0 3px 6px rgba(14, 42, 58, 0.22));
+}
+.checkout-note {
+  max-width: 38rem;
+  font-size: 13px;
+  line-height: 1.55;
+}
+@media (max-width: 1100px) {
+  .shop-collection-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 700px) {
+  .shop-collection-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .shop-collection-grid { grid-template-columns: 1fr; }
 }
