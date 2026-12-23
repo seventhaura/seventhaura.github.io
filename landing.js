@@ -49,7 +49,7 @@
     a.addEventListener('focus', () => scramble(t));
   });
 
-  /* ---------- pointer: faint grid near cursor + glass sheen ---------- */
+  /* ---------- pointer: faint grid near cursor ---------- */
   if (!reduce && stage && grid) {
     let pending = false, last = null, timer = 0;
     window.addEventListener('pointermove', (e) => {
@@ -59,7 +59,6 @@
         const r = stage.getBoundingClientRect();
         grid.style.setProperty('--mx', (last.clientX - r.left) + 'px');
         grid.style.setProperty('--my', (last.clientY - r.top) + 'px');
-        document.documentElement.style.setProperty('--sheen', ((last.clientX / innerWidth) * 2 - 1).toFixed(3));
         if (last.pointerType !== 'touch') {
           grid.classList.add('is-on');
           clearTimeout(timer); timer = setTimeout(() => grid.classList.remove('is-on'), 1100);
