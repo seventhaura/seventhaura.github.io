@@ -6,6 +6,9 @@
   <title>SEVENTHAURA · Houston Creative Studio for Film & Photo</title>
   <meta name="description" content="SEVENTHAURA is an independent creative studio in Houston, Texas. Film, photography, websites and apps, and a clothing collection. i am art. Houston.">
   <meta name="theme-color" content="#5BB8D0">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
   <link rel="canonical" href="https://seventhaura.com/">
   <meta property="og:type" content="website">
@@ -20,7 +23,6 @@
   <meta name="twitter:title" content="SEVENTHAURA · Houston Creative Studio">
   <meta name="twitter:description" content="An independent creative studio in Houston. Film, photography, websites and apps, and a clothing collection.">
   <meta name="twitter:image" content="https://seventhaura.com/assets/hero-sky-1440.jpg">
-  <link rel="apple-touch-icon" href="assets/favicon.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -81,15 +83,14 @@
     ]
   }
   </script>
-  <link rel="icon" type="image/png" href="assets/favicon.png">
   <!-- Sky slots: 828, 1440, 2048, 2560. Add 3200, 3840, 5120 when a larger original arrives. -->
   <link rel="preload" as="image" type="image/webp"
         imagesrcset="assets/hero-sky-828.webp 828w, /assets/hero-sky-1440.webp 1440w, /assets/hero-sky-2048.webp 2048w, /assets/hero-sky-2560.webp 2560w"
         imagesizes="(min-width: 1000px) 2560px, (orientation: portrait) 150vh, 100vw">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,900;1,300&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="landing.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css?v=20261223e">
   <script>
     document.documentElement.classList.add('js');
     try {
@@ -127,10 +128,9 @@
     <header class="top top--bar">
       <a class="brand" href="/" aria-label="SEVENTHAURA, home"><img src="assets/logo-mark-white.svg" alt=""></a>
       <nav class="nav-links" id="main-nav" aria-label="Primary">
-        <a href="/work/">Oeuvre</a>
-        <a href="/about/">About</a>
+        <a href="/start/">Start a Project</a>
         <a href="/shop/">Shop</a>
-        <a href="/start/">Start a project</a>
+        <a href="/about/">About</a>
       </nav>
       <button class="menu-btn menu-btn--plain" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet">
         <span class="menu-btn__label">Menu</span>
@@ -140,32 +140,24 @@
     <div class="sheet sheet--plain" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
       <nav aria-label="Primary (mobile)">
         <ul>
-          <li><a href="/work/" data-text="Oeuvre">Oeuvre</a></li>
-          <li><a href="/about/" data-text="About">About</a></li>
+          <li><a href="/start/" data-text="Start a Project">Start a Project</a></li>
           <li><a href="/shop/" data-text="Shop">Shop</a></li>
-          <li><a href="/start/" data-text="Start a project">Start a project</a></li>
+          <li><a href="/about/" data-text="About">About</a></li>
         </ul>
       </nav>
     </div>
 
     <div class="stack">
-      <div class="hero-mark">
-        <img class="hero-mark__still" src="assets/logo-mark-white.svg" alt="SEVENTHAURA">
+      <div class="hero-lockup">
+        <div class="hero-mark">
+          <img class="hero-mark__still" src="assets/logo-mark-white.svg" alt="SEVENTHAURA">
+        </div>
+        <p class="stack-line">Houston creative studio</p>
       </div>
-      <p class="stack-line">Houston creative studio</p>
-      <nav class="hero-routes" aria-label="Studio routes">
-        <a class="cta glass" href="/work/">
-          <span class="cta__text" data-text="Oeuvre">Oeuvre</span>
-          <span class="cta__dot" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </a>
-        <a class="cta glass" href="/shop/">
-          <span class="cta__text" data-text="Shop">Shop</span>
-          <span class="cta__dot" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </a>
-        <a class="cta glass" href="/start/">
-          <span class="cta__text" data-text="Start a Project">Start a Project</span>
-          <span class="cta__dot" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </a>
+      <nav class="home-index" aria-label="Studio routes">
+        <a href="/start/"><span class="home-index__no">01</span><span class="home-index__label">Start a Project</span><span class="home-index__go" aria-hidden="true">→</span></a>
+        <a href="/shop/"><span class="home-index__no">02</span><span class="home-index__label">Shop</span><span class="home-index__go" aria-hidden="true">→</span></a>
+        <a href="/about/"><span class="home-index__no">03</span><span class="home-index__label">About</span><span class="home-index__go" aria-hidden="true">→</span></a>
       </nav>
     </div>
 
@@ -177,6 +169,6 @@
 
   </main>
 
-  <script src="landing.js" defer></script>
+  <script src="landing.js?v=20261223e" defer></script>
 </body>
 </html>

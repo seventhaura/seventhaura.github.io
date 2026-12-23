@@ -78,19 +78,6 @@
     node.addEventListener('focus', () => scramble(t));
   });
 
-  if (!reduce) {
-    let pending = false, last = null;
-    addEventListener('pointermove', (e) => {
-      last = e;
-      if (pending) return;
-      pending = true;
-      requestAnimationFrame(() => {
-        pending = false;
-        document.documentElement.style.setProperty('--sheen', ((last.clientX / innerWidth) * 2 - 1).toFixed(3));
-      });
-    }, { passive: true });
-  }
-
   /* mobile menu */
   const btn = $('#menu-btn');
   const sheet = $('#menu-sheet');

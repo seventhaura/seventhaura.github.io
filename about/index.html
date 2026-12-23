@@ -6,6 +6,9 @@
   <title>About · SEVENTHAURA, Houston Creative Studio</title>
   <meta name="description" content="SEVENTHAURA is an independent creative studio in Houston, Texas, founded by Steven. Film, photography, and digital, and whatever the idea calls for.">
   <meta name="theme-color" content="#F2F2EB">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="canonical" href="https://seventhaura.com/about/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SEVENTHAURA">
@@ -18,16 +21,14 @@
   <meta name="twitter:title" content="About · SEVENTHAURA, Houston Creative Studio">
   <meta name="twitter:description" content="SEVENTHAURA is an independent creative studio in Houston, Texas, founded by Steven. Film, photography, and digital, and whatever the idea calls for.">
   <meta name="twitter:image" content="https://seventhaura.com/assets/hero-sky-1440.jpg">
-  <link rel="icon" type="image/png" href="/assets/favicon.png">
-  <link rel="apple-touch-icon" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/site.css?v=20261223e">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"About SEVENTHAURA","url":"https://seventhaura.com/about/","mainEntity":{"@type":"Organization","name":"SEVENTHAURA","email":"contact@seventhaura.com","slogan":"i am art.","description":"An independent creative studio from Houston."}}</script>
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body data-nav="about" data-scene="sky" class="shop-sky">
+<body data-nav="about" data-scene="sky" class="shop-sky about-page">
   <div class="shop-skybg" aria-hidden="true">
     <picture>
       <source media="(orientation: portrait)" type="image/webp" sizes="100vw" srcset="/assets/hero-sky-port-828.webp 828w, /assets/hero-sky-port-1290.webp 1290w, /assets/hero-sky-port-1706.webp 1706w">
@@ -37,47 +38,63 @@
     </picture>
     <div class="scrim"></div>
   </div>
-    <a class="skip-link" href="#content">Skip to content</a>
+  <a class="skip-link" href="#content">Skip to content</a>
 
-  <header class="site-head site-head--plain">
+  <header class="site-head site-head--plain site-head--shop">
     <a class="brand" href="/" aria-label="SEVENTHAURA, home"><img src="/assets/logo-mark-white.svg" alt=""></a>
     <nav class="nav-links" id="main-nav" aria-label="Primary">
-      <a href="/work/">Oeuvre</a>
-      <a href="/about/" aria-current="page">About</a>
+      <a href="/start/">Start a Project</a>
       <a href="/shop/">Shop</a>
-      <a href="/start/">Start a project</a>
+      <a href="/about/" aria-current="page">About</a>
     </nav>
     <button class="menu-btn menu-btn--plain" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet">
       <span class="menu-btn__label">Menu</span>
     </button>
   </header>
-  <div class="sheet sheet--plain" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="sheet sheet--plain sheet--shop" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
     <nav aria-label="Primary (mobile)">
       <ul>
-        <li><a href="/work/">Oeuvre</a></li>
-        <li><a href="/about/" aria-current="page">About</a></li>
+        <li><a href="/start/">Start a Project</a></li>
         <li><a href="/shop/">Shop</a></li>
-        <li><a href="/start/">Start a project</a></li>
+        <li><a href="/about/" aria-current="page">About</a></li>
       </ul>
     </nav>
   </div>
 
   <main id="content">
-    <div class="panel glass">
+    <div class="panel glass panel--wide about-panel">
+      <header class="about-hero">
+        <p class="mono about-hero__kicker">The studio</p>
+        <h1 class="about-hero__title">
+          <span class="about-hero__word">About.</span>
+          <span class="about-hero__gloss">where art lives.</span>
+        </h1>
+      </header>
 
-    <header class="intro wrap">
-      <p class="mono kicker">The studio</p>
-      <h1 class="page-title">About.</h1>
-    </header>
-    <section class="block wrap" style="padding-top:0">
-      <p class="lede">We are an independent creative studio in Houston. The idea comes first. We stay with it, in whatever form it needs.</p>
-      <p class="prose" style="margin-top:18px">We are not only a photo studio or a video studio. If the idea asks for something else, that is the work.</p>
-      <p class="prose" style="margin-top:18px">Film, photography, and digital, and whatever the idea calls for.</p>
-      <p class="prose" style="margin-top:18px">Steven is the founder and creative director.</p>
-      <div class="form-row" style="margin-top:36px"><a class="cta" href="/start/"><span class="cta__text" data-text="Start a project">Start a project</span><span class="cta__dot" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
-    </section>
+      <section class="about-mission" aria-labelledby="belief-label">
+        <p class="mono about-mission__label" id="belief-label">Belief</p>
+        <div class="about-mission__copy">
+          <p>We believe art lives within every soul, within you. It's not just something you create it's who you are.</p>
+          <p>We exist to affirm that truth, to remind you (and the world) to embrace your creative essence and pursue your one wild and precious life boldly.</p>
+          <p>Every piece we make is a quiet invitation: see the beauty around you, carry your inner art outward, and live as the masterpiece you already are.</p>
+        </div>
+      </section>
 
-  
+      <section class="about-poem" aria-label="The line">
+        <blockquote>
+          <p>seventhaura is the belief<br>
+          that art lives<br>
+          within every soul,<br>
+          within you.</p>
+          <p>as you pursue<br>
+          your one wild and precious life<br>
+          believe this about yourself...</p>
+          <p class="about-poem__close">i am art.</p>
+        </blockquote>
+      </section>
+
+      <p class="about-studio">Steven is the founder and creative director. An independent creative studio in Houston.</p>
+      <div class="form-row about-cta"><a class="cta" href="/start/"><span class="cta__text" data-text="Start a Project">Start a Project</span><span class="cta__dot" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
     </div>
   </main>
 
@@ -85,9 +102,9 @@
     <div class="wrap foot-simple">
       <a class="mark" href="/" aria-label="SEVENTHAURA, home"></a>
       <nav class="foot-links" aria-label="Visit">
-        <a href="/work/">Oeuvre</a>
-        <a href="/about/">About</a>
+        <a href="/start/">Start a Project</a>
         <a href="/shop/">Shop</a>
+        <a href="/about/">About</a>
         <a href="/socials.html">Socials</a>
       </nav>
       <div class="foot-social">
@@ -104,6 +121,6 @@
     </div>
   </footer>
 
-  <script src="/site.js" defer></script>
+  <script src="/site.js?v=20261223e" defer></script>
 </body>
 </html>
