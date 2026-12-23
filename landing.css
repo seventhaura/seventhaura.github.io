@@ -352,20 +352,30 @@ html:not(.js) .clock, html:not(.js) .sep--clock { display: none; }
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 18px; text-align: center; padding: 72px 20px 80px;
 }
-.hero-mark { position: relative; width: clamp(230px, 23vw, 330px); aspect-ratio: 1066 / 894; }
+.hero-lockup {
+  width: clamp(230px, 23vw, 330px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.hero-mark { position: relative; width: 100%; aspect-ratio: 1066 / 894; }
 .hero-mark__still {
   width: 100%; aspect-ratio: 1066 / 894; display: block;
   opacity: 1;
 }
 .stack-line { opacity: 1; }
 .stack-line {
-  margin-top: 26px;
+  width: 100%;
+  margin-top: 22px;
   font-family: var(--mono);
-  font-size: 13px; font-weight: 500;
-  letter-spacing: 0.30em; text-indent: 0.30em;
+  font-size: 16px; font-weight: 700;
+  letter-spacing: 0.04em;
+  text-indent: 0;
   text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
   color: var(--paper);
-  text-shadow: 0 1px 12px rgba(14, 42, 58, 0.45);
+  text-shadow: 0 1px 14px rgba(14, 42, 58, 0.55), 0 0 18px rgba(14, 42, 58, 0.28);
 }
 .home-index { display: none; }
 .sig {
@@ -395,14 +405,14 @@ html:not(.js) .clock, html:not(.js) .sep--clock { display: none; }
   .sky__img { object-position: 16% 46%; }
 }
 @media (min-width: 761px) and (max-width: 1024px) {
-  .hero-mark { width: clamp(230px, 27vw, 290px); }
+  .hero-lockup { width: clamp(230px, 27vw, 290px); }
 }
 @media (max-width: 760px) {
   .nav-links { display: none; }
   .menu-btn--plain { display: inline-flex; }
   .bottom { flex-direction: column; align-items: flex-start; gap: 18px; }
-  .hero-mark { width: min(58vw, 236px); }
-  .stack-line { margin-top: 20px; font-size: 12px; }
+  .hero-lockup { width: min(58vw, 236px); }
+  .stack-line { margin-top: 18px; font-size: 13px; }
   .sig { font-size: 34px; }
   .home-index {
     display: block;

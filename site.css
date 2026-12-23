@@ -1605,3 +1605,105 @@ body.shop-sky .cursor-grid.shop-grid {
 body.shop-sky .cursor-grid.shop-grid.is-on { opacity: 1; transition-duration: 300ms; }
 body.shop-sky .cursor-grid.shop-grid.is-pulse { opacity: 1; transition-duration: 180ms; }
 @media (prefers-reduced-motion: reduce) { body.shop-sky .cursor-grid.shop-grid { transition: none; } }
+
+/* ---------- About: mission and poem, same glass panel as Shop ---------- */
+body.about-page { overflow-x: clip; }
+body.shop-sky .about-panel {
+  width: min(1180px, calc(100% - clamp(16px, 4vw, 48px) * 2));
+  margin: 18px auto 40px;
+  padding: clamp(28px, 4.6vw, 68px) clamp(20px, 3.8vw, 56px) clamp(40px, 5.4vw, 72px);
+}
+body.shop-sky .about-panel h1,
+body.shop-sky .about-panel p,
+body.shop-sky .about-panel .mono { color: var(--paper); text-shadow: none; }
+.about-hero { padding: 4px 0 0; }
+.about-hero__kicker {
+  margin-bottom: clamp(18px, 3vw, 28px);
+  color: var(--paper-80);
+  letter-spacing: 0.16em;
+}
+.about-hero__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.12em 0.42em;
+  margin: 0;
+  max-width: none;
+}
+.about-hero__word {
+  display: block;
+  font-family: var(--sans);
+  font-stretch: var(--sans-stretch);
+  font-size: clamp(52px, 8.4vw, 108px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.86;
+}
+.about-hero__gloss {
+  display: block;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(28px, 4vw, 48px);
+  letter-spacing: -0.005em;
+  line-height: 0.95;
+}
+.about-mission {
+  display: grid;
+  grid-template-columns: minmax(88px, 140px) minmax(0, 1fr);
+  gap: clamp(18px, 3.4vw, 56px);
+  align-items: start;
+  margin-top: clamp(48px, 8vw, 96px);
+  padding-top: clamp(28px, 4vw, 44px);
+  border-top: 1px solid rgba(242, 242, 235, 0.22);
+}
+.about-mission__label {
+  padding-top: 0.55em;
+  color: var(--paper-80);
+  letter-spacing: 0.18em;
+}
+.about-mission__copy {
+  display: grid;
+  gap: clamp(20px, 3vw, 32px);
+}
+.about-mission__copy p {
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: clamp(22px, 2.8vw, 38px);
+  letter-spacing: -0.028em;
+  line-height: 1.28;
+}
+.about-poem {
+  margin: clamp(56px, 9vw, 112px) 0 clamp(40px, 6vw, 72px);
+}
+.about-poem blockquote {
+  margin: 0 0 0 clamp(0px, 10vw, 120px);
+  padding: 0;
+  border: 0;
+  font-size: clamp(30px, 4.2vw, 52px);
+}
+.about-poem p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.18;
+  color: var(--paper);
+}
+.about-poem p + p { margin-top: 1.15em; }
+.about-poem__close { margin-top: 1.35em; }
+.about-studio {
+  max-width: 36rem;
+  font-weight: 300;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.45;
+  color: var(--paper-80);
+}
+.about-cta { margin-top: 28px; }
+@media (max-width: 800px) {
+  .about-hero__title { flex-wrap: wrap; }
+  .about-mission { grid-template-columns: 1fr; gap: 16px; }
+  .about-mission__label { padding-top: 0; }
+  .about-mission__copy p { font-size: clamp(22px, 6vw, 28px); line-height: 1.32; }
+  .about-poem blockquote { margin-left: 0; font-size: clamp(26px, 7.2vw, 32px); }
+}

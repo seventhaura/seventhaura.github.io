@@ -19,6 +19,43 @@
   }
   if (clockEl) { tick(); setInterval(tick, 1000); }
 
+  /* Fit HOUSTON CREATIVE STUDIO to the stacked logo width. */
+  const lockup = $('.hero-lockup');
+  const mark = $('.hero-mark');
+  const stackLine = $('.stack-line');
+  function textInkWidth(el) {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return range.getBoundingClientRect().width;
+  }
+  function fitStackLine() {
+    if (!mark || !stackLine) return;
+    const target = mark.getBoundingClientRect().width;
+    if (!target) return;
+    stackLine.style.letterSpacing = '0px';
+    stackLine.style.marginRight = '0px';
+    stackLine.style.fontSize = '';
+    stackLine.style.width = 'max-content';
+    let size = parseFloat(getComputedStyle(stackLine).fontSize) || 16;
+    stackLine.style.fontSize = size + 'px';
+    while (textInkWidth(stackLine) > target + 0.5 && size > 10) {
+      size -= 0.25;
+      stackLine.style.fontSize = size + 'px';
+    }
+    const extra = target - textInkWidth(stackLine);
+    const gaps = Math.max(1, (stackLine.textContent || '').trim().length - 1);
+    const tracking = extra > 0 ? extra / gaps : 0;
+    stackLine.style.letterSpacing = tracking + 'px';
+    stackLine.style.marginRight = tracking ? (-tracking) + 'px' : '0px';
+    stackLine.style.width = target + 'px';
+  }
+  if (lockup && stackLine) {
+    const runFit = () => fitStackLine();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(runFit);
+    else runFit();
+    addEventListener('resize', runFit, { passive: true });
+  }
+
   /* ---------- hover decode (text scramble) ---------- */
   const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#+*-';
   const running = new WeakMap();
