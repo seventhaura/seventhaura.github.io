@@ -7,7 +7,7 @@
   --paper: #F2F2EB;
   --paper-80: rgba(242, 242, 235, 0.80);
   --paper-60: rgba(242, 242, 235, 0.60);
-  --accent: #FF5A1F;
+  --accent: #F2F2EB;
   --sky: #5BB8D0;
   --ink: #0E2A3A;
 
@@ -236,8 +236,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .cta__dot {
   display: inline-grid; place-items: center;
   width: 32px; height: 32px; border-radius: 3px;
-  background: var(--accent); color: var(--paper);
-  box-shadow: 0 4px 14px rgba(255, 90, 31, 0.35);
+  background: var(--paper); color: var(--ink);
+  box-shadow: 0 4px 14px rgba(14, 42, 58, 0.18);
   transition: transform 500ms var(--ease);
 }
 .cta__dot svg { transition: transform 500ms var(--ease); }

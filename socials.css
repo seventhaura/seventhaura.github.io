@@ -41,7 +41,7 @@ html, body {
   width: 5px;
   height: 5px;
   margin-right: 8px;
-  background: var(--accent);
+  background: var(--paper);
   vertical-align: 1px;
 }
 .socials-block + .socials-block { margin-top: clamp(72px, 12vw, 120px); }
@@ -61,7 +61,7 @@ html, body {
   white-space: pre-wrap;
 }
 .post a { color: var(--paper); }
-.post a:hover { background-image: linear-gradient(var(--accent), var(--accent)); background-size: 100% 1px; background-repeat: no-repeat; background-position: 0 100%; }
+.post a:hover { background-image: linear-gradient(var(--paper), var(--paper)); background-size: 100% 1px; background-repeat: no-repeat; background-position: 0 100%; }
 
 .video { margin: 0 0 22px; }
 .video a {
@@ -71,7 +71,7 @@ html, body {
   line-height: 1.35;
   color: var(--paper);
 }
-.video a:hover .mark-sq { background: var(--accent); }
+.video a:hover .mark-sq { background: var(--paper); }
 .mark-sq {
   display: inline-block;
   width: 5px;
