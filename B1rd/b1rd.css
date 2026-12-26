@@ -120,7 +120,7 @@ button, a.btn { font-family: var(--mono); }
   grid-template-columns: repeat(5, 1fr);
   gap: 4px;
   padding: 8px;
-  background: rgba(5,5,5,0.96);
+  background: #050505;
   border-bottom: 1px solid var(--line);
 }
 .jumpnav a {
