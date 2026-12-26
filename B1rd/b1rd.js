@@ -132,9 +132,16 @@
     evadeBtn.style.minHeight = size.h + "px";
   }
 
+  var pipsEl = document.getElementById("pips");
+
   function updateHud() {
     hitsLabel.textContent = "HITS: " + hits + "/7";
     timeLabel.textContent = "TIME: " + timeLeft.toFixed(1);
+    if (pipsEl) {
+      var marks = [];
+      for (var i = 0; i < 7; i++) marks.push(i < hits ? "●" : "○");
+      pipsEl.textContent = marks.join(" ");
+    }
   }
 
   function randomSpot() {
@@ -269,4 +276,24 @@
 
   applySize();
   updateHud();
+
+  var navLinks = document.querySelectorAll(".jumpnav a");
+  var sections = ["transform", "gear", "course", "prove", "shop"].map(function (id) {
+    return document.getElementById(id);
+  });
+  function setActiveNav() {
+    var current = "transform";
+    var mark = window.innerWidth < 720 ? 120 : 160;
+    sections.forEach(function (section) {
+      if (section && section.getBoundingClientRect().top <= mark) current = section.id;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+      current = "shop";
+    }
+    navLinks.forEach(function (link) {
+      link.classList.toggle("is-active", link.getAttribute("data-nav") === current);
+    });
+  }
+  window.addEventListener("scroll", setActiveNav, { passive: true });
+  setActiveNav();
 })();
