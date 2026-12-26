@@ -25,6 +25,21 @@
   }
   setInterval(tickCountdown, 1000);
 
+  var liveStat = document.getElementById("live-stat");
+  var liveStats = [
+    "CORTISOL: CRITICAL",
+    "PSL SCAN: ACTIVE",
+    "FRAME: AUDITING",
+    "NO FEDS"
+  ];
+  var liveIndex = 0;
+  if (liveStat) {
+    setInterval(function () {
+      liveIndex = (liveIndex + 1) % liveStats.length;
+      liveStat.textContent = liveStats[liveIndex];
+    }, 2400);
+  }
+
   var modal = document.getElementById("modal");
   var terminal = document.getElementById("terminal");
   var modalTitle = document.getElementById("modal-title");
