@@ -1163,6 +1163,12 @@ body.shop-sky .product-gallery__thumbs img {
   line-height: 0.94;
   overflow-wrap: anywhere;
 }
+.product--look .page-title--fit {
+  overflow-wrap: normal;
+  word-break: keep-all;
+  font-size: clamp(26px, 2.6vw, 40px);
+  letter-spacing: -0.045em;
+}
 .price-note {
   margin: -8px 0 16px;
   color: var(--paper-80);
