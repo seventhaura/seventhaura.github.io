@@ -72,6 +72,46 @@ button, a.btn { font-family: var(--mono); }
 }
 @keyframes blink { to { opacity: 0; } }
 
+.ticker {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: #041008;
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+.ticker-label {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border-right: 1px solid var(--line);
+  color: var(--amber);
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+.ticker-track {
+  flex: 1;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+}
+.ticker-move {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  padding: 7px 0;
+  animation: ticker 28s linear infinite;
+}
+.ticker-move span { white-space: nowrap; }
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-move { animation: none; }
+}
+
 .jumpnav {
   position: sticky;
   top: 0;
@@ -80,7 +120,7 @@ button, a.btn { font-family: var(--mono); }
   grid-template-columns: repeat(5, 1fr);
   gap: 4px;
   padding: 8px;
-  background: rgba(5,5,5,0.96);
+  background: #050505;
   border-bottom: 1px solid var(--line);
 }
 .jumpnav a {
@@ -110,15 +150,6 @@ button, a.btn { font-family: var(--mono); }
   width: min(980px, calc(100% - 20px));
   margin: 0 auto;
   padding: 12px 0 96px;
-}
-
-.satire-banner {
-  margin: 0 0 12px;
-  padding: 8px 10px;
-  border: 1px dashed var(--amber);
-  color: var(--amber);
-  font-family: var(--mono);
-  font-size: 12px;
 }
 
 .hero {
@@ -427,12 +458,29 @@ section { margin: 0 0 28px; }
   gap: 10px;
   text-decoration: none;
   color: var(--muted);
+  min-width: 0;
 }
 .brandback img {
   width: 64px;
   height: 64px;
   object-fit: contain;
   filter: invert(1);
+  flex: 0 0 auto;
+}
+.brandback-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.brandback-main {
+  color: var(--green);
+  letter-spacing: 0.06em;
+}
+.brandback-sub {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
 }
 
 .modal {
@@ -499,4 +547,13 @@ section { margin: 0 0 28px; }
   .portrait img { aspect-ratio: 4 / 5; max-height: 230px; }
   h2 { font-size: 30px; }
   .arena { height: 48vh; min-height: 280px; }
+  .ticker-label { font-size: 10px; padding: 7px 8px; }
+  .footer { flex-wrap: wrap; }
+  .shopcta .btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
 }
