@@ -112,15 +112,6 @@ button, a.btn { font-family: var(--mono); }
   padding: 12px 0 96px;
 }
 
-.satire-banner {
-  margin: 0 0 12px;
-  padding: 8px 10px;
-  border: 1px dashed var(--amber);
-  color: var(--amber);
-  font-family: var(--mono);
-  font-size: 12px;
-}
-
 .hero {
   padding: 8px 0 16px;
 }

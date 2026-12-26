@@ -35,18 +35,15 @@
     modal.classList.add("is-open");
     modalTitle.textContent = kind === "course" ? "COURSE ENROLLMENT" : "GEAR CHECKOUT";
     var lines = [
-      "OPENING PARODY TERMINAL...",
+      "CONNECTING TO ENCRYPTED BTC NODE...",
       "ITEM: " + item,
-      "RAIL: BTC ONLY (THEORETICAL)",
-      "WALLET: bc1-PARODY-NOT-A-WALLET-NICE-TRY",
-      "SCANNING WALLET...",
-      "CHECKING BANK BALANCE...",
-      "BROKIE DETECTED",
-      "SMV CHECK: INSUFFICIENT FUNDS",
-      "CORTISOL SPIKE LOGGED",
-      "PARODY TERMINAL ONLY — NICE TRY FEDS",
-      "NO CHARGE. NO SHIPMENT. NO COURSE LOGIN.",
-      "STATUS: JOKE COMPLETE"
+      "RAIL: BTC ONLY",
+      "SCANNING NET WORTH...",
+      "CHECKING PSL SCORE...",
+      "FRAME AUDIT: INCOMPLETE",
+      "CORTISOL: TOO HIGH",
+      "ERROR 402: BROKIE DETECTED // CORTISOL TOO HIGH",
+      "ACCESS DENIED — ASCEND FIRST, THEN COME BACK"
     ];
     terminal.textContent = "";
     var i = 0;
