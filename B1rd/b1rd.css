@@ -198,7 +198,7 @@ section { margin: 0 0 28px; }
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: center;
+  object-position: center top;
 }
 @media (min-width: 720px) {
   .portrait img { max-height: 420px; }
