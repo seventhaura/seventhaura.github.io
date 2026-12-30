@@ -1893,8 +1893,8 @@ body.shop-sky .oeuvre-panel .mono { color: var(--paper); text-shadow: none; }
     font-size: clamp(24px, 6.4vw, 28px);
     line-height: 1.32;
   }
-  .oeuvre-poem blockquote { margin-left: 0; max-width: none; font-size: clamp(26px, 7.4vw, 32px); }
-  .oeuvre-poem p { white-space: normal; }
+  .oeuvre-poem blockquote { margin-left: 0; max-width: none; font-size: clamp(23px, 6.6vw, 28px); }
+  .oeuvre-poem p { white-space: nowrap; }
   .oeuvre-index li {
     grid-template-columns: 2.6rem minmax(0, 1fr);
     gap: 6px 14px;
